@@ -1,0 +1,7 @@
+id,cohort,profile,model
+A1,comparison,neutral,rules
+A2,comparison,neutral,implicit
+A3,comparison,neutral,coala_clarion
+B1,audition,ambitious,coala_clarion
+B2,audition,experienced,coala_clarion
+B3,audition,planner,coala_clarion

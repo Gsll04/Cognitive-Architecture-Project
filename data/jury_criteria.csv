@@ -1,0 +1,5 @@
+metric,weight,unit
+order,0.35,position
+pose,0.3,torso
+timing,0.2,ms
+continuity,0.15,transition

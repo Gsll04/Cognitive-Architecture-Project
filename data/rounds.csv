@@ -1,0 +1,5 @@
+round,level,start_s,show_s,steps,duration_s,unique_motions,transitions,shared_previous,avg_speed,native_edges
+1,easy,0,172800,30,90,6,6,0,1.8243493,20
+2,medium,172890,345690,40,120,12,20,5,2.0651445,27
+3,medium_hard,345810,518610,50,150,20,30,7,2.3336801,28
+4,hard,518760,691560,60,180,30,43,9,2.740661,34

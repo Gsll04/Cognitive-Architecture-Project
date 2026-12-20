@@ -1,0 +1,17 @@
+experiment,cohort,factor,levels,primary_metric,schedule,repetitions
+architecture,A,policy,rules|implicit|coala_clarion,order,fixed,30
+selection,B,profile,single|combined,acceptance_rate,free,30
+forgetting,AB,half_life_h,24|48|96|off,retention,fixed,30
+sleep,AB,consolidation_rate,0|0.006|0.012|0.018,retention,fixed,30
+motivation,B,motivation_rate,0|0.06,practice_min,free,30
+confidence,B,confidence_rate,0|0.2,calibration_error,free,30
+anxiety,B,max_anxiety_penalty,0|0.05|0.1,pose,fixed,30
+feedback,AB,feedback_mode,none|every_third|each,order,fixed,30
+transfer,AB,transfer_cap,0|0.15,familiar_gain,fixed,30
+monitoring,B,monitoring,off|on,targeted_min,free,30
+overwork,AB,max_overwork_penalty,0|0.1|0.2,pose,blocked,30
+capacity,AB,wm_chunks,3|4|6,order,fixed,30
+interference,AB,interference_cap,0|0.08,competing_error,fixed,30
+threshold,B,minimum,65|70|75,acceptance_rate,replay,30
+automaticity,A,load_chunks,0|2,dual_task_cost,fixed,30
+self_regulation,AB,schedule,fixed|free,score,both,30

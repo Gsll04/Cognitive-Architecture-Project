@@ -1,0 +1,8 @@
+code,cue,next_practice
+order,show_first_mismatch,rehearse_pair
+omission,show_missing,recall_chunk
+repeat,mark_duplicate,rehearse_pair
+pose,demonstrate_largest_joint_error,slow_replay
+timing,show_time_offset,count_beats
+continuity,show_cut,rehearse_pair
+direction,show_orientation,mirror_check

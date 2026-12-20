@@ -1,0 +1,8 @@
+code,trigger
+order,wrong_position
+omission,missing_step
+repeat,extra_duplicate
+pose,joint_deviation
+timing,onset_offset
+continuity,unexpected_pause
+direction,reversed_side
