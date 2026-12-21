@@ -1,7 +1,4 @@
 {
-  "version": 2,
-  "seed": 404,
-  "step_min": 30,
   "free": [
     "observe",
     "full_run",
@@ -10,30 +7,10 @@
     "rest",
     "sleep"
   ],
-  "round_weights": [
-    0.15,
-    0.2,
-    0.25,
-    0.4
-  ],
-  "minimum": 70,
-  "final_minimum": 65,
-  "seats": 2,
   "fatigue_warning": 70,
   "sleep_warning": 65,
-  "max_timing_error_ms": 500,
-  "max_pose_error": 1.0,
   "max_fatigue_penalty": 0.35,
   "max_sleep_penalty": 0.25,
-  "session_start_hour": 9,
-  "max_anxiety_penalty": 0.1,
   "show_fatigue_per_min": 2,
-  "show_sleep_event": 1,
-  "max_overwork_penalty": 0.2,
-  "confidence_rate": 0.2,
-  "motivation_rate": 0.06,
-  "anxiety_rate": 0.25,
-  "sleep_bonus_cap": 0.08,
-  "transfer_cap": 0.15,
-  "interference_cap": 0.08
+  "show_sleep_event": 1
 }

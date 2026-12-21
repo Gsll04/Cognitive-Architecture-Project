@@ -1,1 +1,1 @@
-run_id,seed,experiment,level,agent,round,slot,probe,condition,value
+run_id,round,slot,probe,correct,total,accuracy

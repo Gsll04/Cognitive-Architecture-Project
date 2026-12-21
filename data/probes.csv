@@ -1,7 +1,7 @@
-probe,round_scope,slot,timing,measure
-baseline,all,2,before,order
-after_coaching,all,7,after,order
-pre_sleep,fixed,28,before,retention
-post_sleep,fixed,44,before,retention
-transfer,2-4,2,before,familiar_gain
-show,all,96,during,score
+probe,slot,timing
+T0,2,before
+T1,8,before
+T2,24,before
+T3,48,before
+T4,72,before
+T5,96,during

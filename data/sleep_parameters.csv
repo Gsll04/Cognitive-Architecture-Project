@@ -1,7 +1,2 @@
-id,sleep_pressure,awake_tau_h,asleep_tau_h,consolidation_rate
-A1,20,18,4,0.012
-A2,20,18,4,0.012
-A3,20,18,4,0.012
-B1,20,18,4,0.012
-B2,20,18,4,0.012
-B3,20,18,4,0.012
+initial_pressure,awake_tau_h,asleep_tau_h
+20,18,4

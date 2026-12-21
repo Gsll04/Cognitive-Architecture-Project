@@ -1,40 +1,56 @@
-# Deney protokolü
+# Prova kararları ve sıra doğruluğu
 
-## 1. Ajanlar ve deney birimi
+[Genel bakış](../README.md) · [Ajan kararları](../agents/README.md)
 
-A1 açık kuralları, A2 ödüle dayalı örtük seçimi, A3 CoALA içinde CLARION'ın iki düzeyini kullanır. Aynı başlangıç koşulları, gözlem, aday hareketler ve eğitmen fırsatları geçerlidir. Bir düzey kullanılmıyorsa ilgili öğrenme katsayısını uygulamayın. B1, B2 ve B3 A3 kodunu paylaşır. Nötr düzey 0,50 iken B1'in hırsı 0,85, B2'nin motor önbilgisi 0,75 ve B3'ün planlama ağırlığı 0,85 olur. B2 doğru sırayı hazır bilmez. Profil adı karar girdisi olamaz. Çok değişkenli combined koşulu keşifseldir. Kişilikler hakkında nedensel yorumlar için single ve eş programlı A3 koşulunu esas alın.
+## Karşılaştırma
 
-Bir run_id bir ajanın dört turudur. Her koşu başında state, öğrenme belleği ve rastgele sayı üreticisi sıfırlanır. Turlar arasında hedef ve yerel sayaçlar değişir. Bellek, duygular, uyku ve yük korunur. Ortam gürültüsü ve keşif için ayrı rastgele akışlar kurun. Aynı tohum ve tur/adım numarasıyla ortam gürültüsünü eşleyin. Adaylar yalnızca aynı deney, düzey ve tohum içinde yarışır. run_plan 5.400 simülasyon ve 270 eşik tekrarı tanımlar. Eşik tekrarları selection/single puanlarını farklı barajlarla yeniden değerlendirir. Deneylerin tamamını çalıştırmak zorunlu değildir. Öncelik architecture, selection, self_regulation ve sleep koşullarındadır.
+Aynı sürede farklı çalışma stratejileri hareket sırasının hatırlanmasını nasıl etkiler? Karşılaştırılan unsur, yarım saatlik çalışma kararının nasıl verildiğidir. Hareket belleğini güncelleyen yöntem üç ajanda ortak olacaktır.
 
-## 2. Denetimli zaman ve bilgi erişimi
+## CoALA bileşenlerinin dans görevindeki karşılığı
 
-Saat 09.00 başlangıcı göreli bir seçenektir. Her tur 0–1 saat gözlem, 1–2 bireysel deneme, 2–4 eğitmen, 4–48 serbest karar içerir. 96 adet yarım saat ve ardından ayrı bir gösteri vardır. Gösterinin süresi hazırlıktan düşülmez. Takvim 691.740 saniye sürer. Sabit program yalnız karşılaştırma içindir. Serbest ajan uyku dahil altı seçenekten birini seçer. İsterse hiç uyumayabilir. Slot 96'da önce mevcut durumla jüri değerlendirmesi alınır, ardından gösterinin yükü bir defa eklenir.
+Her serbest blokta ajan durumunu gözlemler, geçmiş denemelerden ilgili bilgileri hatırlar, izinli eylemleri değerlendirir ve seçtiği eylemi uygular. Ortamın verdiği geri bildirim sonraki karara taşınır.
 
-Ajan gözlemde hedefi görür. Bireysel denemede önceden gözlemlediğini hatırlar. Öğretmen en büyük ilgili hatayı gösterir, hatasız denemeyi onaylar. Öğretmen dışındaki geribildirim deneyi yalnızca 8–95 arası fiziksel provalara uygulanır. every_third durumda aynı turdaki her üçüncü tamamlanmış prova sonunda verilir. Sahne ve ölçüm yoklamalarında sonraki hedefi, jüri notunu, transfer_map tablosunu veya doğru cevabı ajana vermeyin. Öğrenme ve düzeltme kapalıdır. Sonuçlar sahne sonrasında toplu verilebilir. Zihinden tekrar sırasında dışarıdan doğru cevap yoktur.
+| Bileşen | Ajanın kullandığı bilgi veya yaptığı işlem |
+|---|---|
+| Çalışma belleği | Yorgunluk, uyku baskısı, kalan süre, son tam denemenin doğruluğu ve tekrarlanan hata konumu |
+| Episodik bellek | Bu turda hangi blokta ne çalışıldığı ve hangi konumlarda hata yapıldığı |
+| Semantik bellek | Hareket kimliklerinin anlamları, görev talimatları ve izinli eylemler |
+| Prosedürel bellek | A1'de çalışma kuralları, A2'de öğrenilen eylem değerleri, A3'te ikisi ve kurallara duyulan güven |
+| İç eylemler | Son denemeleri hatırlama, tekrarlanan hatayı bulma ve seçenekleri karşılaştırma |
+| Dış eylemler | İzleme, tam prova, hedefli prova, dinlenme veya uyku bloğunu uygulama |
 
-Her slotta önce mevcut bilgiyi kullanın, kararı kaydedin, görevi uygulayın, izin verilen geri bildirimi verin ve advance ile saati yalnız bir kez ilerletin. active_min fiziksel çalışma süresidir. Blok içindeki kalan süre açıklama, konum alma ve kısa molaları kapsar. Bir tam prova için süre bütçesini aşmayın. Aynı slotta birden fazla trial olabilir. Öğretmen ipuçlarını coaching ve feedback_rules ile eşleyin. Bir tekrarlama veya yön hatasını aynı ölçüme iki defa ceza olarak yazmayın.
+Zihinsel tekrar bir iç eylemdir. Ortam bu seçime de yarım saat ayırır. Hiçbir bellek bileşeni sahnede cevap anahtarına erişim sağlamaz.
 
-## 3. Bellek ve davranış
+## A3'te CLARION'ın iki karar düzeyi
 
-- Çalışma belleği birimi altı saniyelik ardışık iki parça. wm_chunks kadar son birim tutulur. Ek yük testinde ayrılmış birimleri düşürün. Aynı dizi üzerinde yük yok ve iki birim yük koşullarını donmuş kopyalarda karşılaştırın.
-- memory fonksiyonunda iz gücü geçen sürede 2 üzeri eksi (saat / yarı ömür) ile çarpılır. off unutmayı kapatır. Aynı aralığı iki kez hesaplamayın. Son uyku slotundaki bonusu uyanırken, sadece uyumadan önce var olan izlere ve her uyku döneminde bir kez uygulayın. Ek kazanç bonus × güç × (1 − güç) ile sınırlıdır. Olmayan iz oluşturulmaz. Yalnızca geri çağırma gücü güncellenir. Örtük değerlerin de unutulduğu varsayılmadı.
-- transfer_map son turdaki ortak geçişleri ve aynı başlangıçtan farklı devamları işaretler. Yeni geçişi gözlemledikten sonra geçmişte gerçekten öğrenilen izleri arayın. Benzerlik eski ve yeni hedef parça arasındadır. Birebir eşleşmede 1 kullanın. transfer çıktısındaki kazancı ekleyip rakip iz kaybını çıkarın, sonucu 0–1 aralığına kırpın. Rakip iz bulunmuyorsa competing kapalı olmalı. Bu işlemi bir geçiş için tur başına bir kere yapın.
-- confidence gerçekleşen başarı ile tahmin arasındaki farkı izler. motivation aynı sürprize daha yavaş yanıt verir. success yalnız geribildirim varsa 0–1 arası girilir. Kaygı hedefi tur baskısı, kalan zaman ve özgüvenle değişir. monitor yalnız geçmiş hatalar ve gözlenen başarılardan öz değerlendirme üretir. monitoring kapalıyken hata odaklı öneriyi kullanmayın.
-- preferences tüm seçeneklere öğrenme kazancı, beklenen dinçlik, toparlanma, belirsizlik ve yeniden deneme değeri bekler. Tümü 0–1 aralığında ajanın tahminidir. Çevre seçim yapmaz. Yukarıdaki katsayıları RL ödülüne tekrar eklemeyin. Ajan tahminleri, kural çıkarma ve öğrenme güncellemesi henüz uygulanmadı.
-- Uyku baskısı uyanıkken 100'e, uyurken 0'a üstel yaklaşır. Sirkadiyen saat ve uyku evreleri modellenmedi. Fiziksel yorgunluk yük veya dinlenme ile değişir. Üst üste aktif bloklarda biriken fiziksel dakika 90'ı geçince aşırı çalışma etkisi başlar, aktif olmayan blokta sayaç sıfırlanır. Bir gösteri dakikada 2 yorgunluk ve gösteri başına 1 uyku baskısı ekler. Her iki değer 100'de doyar. readiness ve execution hareket uygulamasına etki eder. Jüriye ikinci bir yorgunluk cezası eklenmez. Sabit planda aynı sayıda aktiviteyi gruplayan blocked_plan aşırı çalışma karşılaştırması içindir.
+- **Üst düzey (açık kurallar)** A1'in öncelik tablosunda ilk karşılanan koşulu bulur. Örneğin uyku baskısı 75'e ulaştığında uyumayı önerir. Kurallar bir sonraki yarım saatin nasıl kullanılacağını belirler.
+- **Alt düzey (örtük öğrenme)** A3'ün kendi deneyimlerinden öğrendiği Q değerlerini karşılaştırır. Benzer bir durumda en yüksek beklenen getiriyi hangi eylem taşıyorsa onu önerir. Bu projede tablo tabanlı Q-learning, CLARION'ın örtük düzeyinin sadeleştirilmiş bir uyarlamasıdır.
 
-## 4. Ölçümler ve seçme
+Örneğin üst düzey uyku, alt düzey tam prova önerebilir. Keşif yapılmayan bir blokta uyku kuralına duyulan güven 0,60 ise ajan %60 olasılıkla uyur, %40 olasılıkla tam prova yapar. Seçilen eylemin Q değeri güncellenir. Öneriler farklıysa ve ajan keşif dışında açık kuralı izlediyse, gerçekleşen öğrenme hedefi ile önceki beklenti arasındaki fark kuralın güvenini de değiştirir. İki öneri ve uygulanan eylem ayrı kaydedilir.
 
-Bir adımın hedef kimliğine göre değerlendirme yapın. Eksik veya ek adımlarda zamana göre artan eşleştirme kullanın. Aynı adımı iki hedefe saymayın. judge bir hedef için bir kayıt veya eksikse None alır. Sıra doğru yerdeki hareketlerin oranıdır. Poz hatası pelvis merkezli 17 eklem için referans ve uygulama arasındaki ortalama uzaklığın gövde uzunluğuna oranıdır. Zaman hatası başlangıç farkının mutlak milisaniye değeridir. Her iki puan max(0, 1 − hata / sınır) olarak hesaplanır. Akıcılık mevcut iki adım arasındaki plansız boşluğun 500 ms'yi aşmadığı geçiş oranıdır. Eksik adımın bileşenleri sıfırdır. Ölçülmemiş poz veya zamanlama için sahte değer kullanmayın. Yalnız sıra ölçülüyorsa tam jüri puanı ve seçim üretmeyin.
+Bu mekanizma henüz tasarım aşamasındadır. [Karar kuralları ve güncelleme ayrıntıları](../agents/README.md) ile [kuramsal kaynaklar](KAYNAKLAR.md) ayrı belgelerde yer alır.
 
-Ağırlıklar sıra %35, poz %30, zaman %20 ve akıcılık %15. Dört turun ağırlıkları %15, %20, %25 ve %40. B grubunda toplam 70, final 65 ve en fazla iki kontenjan varsayıldı. Puan eşitliğinde final, sınırda eşitlik sürerse ek seçme uygulanır. Kontenjan dolmayabilir. Ajanların hepsi dört turu tamamlar.
+## Deney öncesi hipotez ve başarı ölçütü
 
-## 5. Analiz
+**H1.** Serbest koşulda A3'ün ortalama sıra doğruluğu hem A1'den hem A2'den yüksek olacaktır.
 
-Aynı turun ilk bağımsız yoklamasıyla sahne doğruluğunu karşılaştırın. Önceki turdan daha düşük puan tek başına unutma kanıtı sayılmaz. Zorluk da değişiyor. Otomatikleşme için kural erişim oranı ve ek bellek yükünün yarattığı doğruluk kaybını birlikte inceleyin. Retention aynı dizide geri bildirimsiz sıra doğruluğudur. İlk gece 28 ve 44. slot öncesindeki farkı, aynı planın pekişme katsayısı sıfır olan eş koşuluyla karşılaştırın. Yoklamalar durum kopyasında yapılır, ajan zamanından tüketmez. familiar_gain ortak geçişlerde transfer açık ile kapalı arasındaki doğruluk farkıdır. competing_error rakip geçişlerde hata oranıdır. calibration_error tahmin ve başarı arasındaki mutlak farktır. practice_min tüm fiziksel prova dakikaları, targeted_min hedefli çalışma dakikalarıdır. acceptance_rate doğrudan kabul edilen koşuların oranıdır. Ek seçme bekleyenleri ayrıca bildirin. Her tohumda eşleştirilmiş farkları, ortalamayı ve dağılımı verin. Tohum sayısı insan katılımcı sayısını temsil etmez.
+1. Her sahne konumu için bir hareket kimliği alın. Boş cevap `None` sayılır. Yalnızca doğru konumdaki doğru kimlik puan alır. Örneğin A–B–A hedefine A–boş–A yanıtı 2/3 puan alır.
+2. Her koşu için dört performans oranının aritmetik ortalamasını alın. Uzun finalin ağırlığını artırmayın.
+3. Her tohumda A3−A1 ve A3−A2 farklarını ayrı hesaplayın. 30 eşleşmenin ortalama farklarını yüzde puan olarak ve her iki farkın dağılımıyla raporlayın.
+4. İki ortalama fark da pozitifse H1 yön bakımından desteklenir. Eşitlik veya ters yönde fark varsa desteklenmez. Bu ölçüt tek başına istatistiksel anlamlılık göstermez.
 
-## 6. Varsayılanlar ve arayüz
+**Teknik kontrol.** Sabit koşulda seçim ve strateji güncellemeleri atlanır. Aynı tohum için üç ajanın gözlemleri, hareket belleği, durumları ve cevapları aynı olmalıdır. Bir fark çıkarsa ana deneyi yorumlamadan önce nedeni bulunmalıdır. Bu eşitlik H1 için kanıt sayılmaz.
 
-Tek deneyde yalnız run_plan.factor değişir. Varsayılan geri bildirim her tamamlanmış fiziksel provada, izleme açık, ek bellek yükü sıfırdır. single profil ve koşulun kendi schedule değeri kullanılır. resolve yalnız ilgili satırın parametrelerini döndürür. Sayısal değişiklikleri p veya cfg üzerinden, diğer koşulları cfg.get("condition", {}) üzerinden okuyun. run_plan.schedule doğrudan uygulanır. fixed ve blocked takvimleri 8–95. slotları değiştirir. free koşulunda karar ajandadır. Ajan öğrenme, bellek kayıtları ve gösteri ölçümü bu dosyalara bağlanacak bağımsız modüllerdir. Kullanılmayan katsayıların etkisini deney sonucu olarak raporlamayın.
+## Uygulama sözleşmesi
 
-Koşuları hazırlarken mevcut örnek tohumları koruyun. Geçişlerin bellek güncellemesi için memory_id anahtarına tur ve bağlam ekleyin. Önceki eylemin iki farklı devamı varsa sıra numarası veya önceki hareketlerle bağlamı ayırın. Deneyden sonra değiştirilen parametreleri ayrı bir sürümde izleyin. Veri tablolarını yeniden üretirseniz hareket raporunu ve sütun listesini de kontrol edin.
+- Bir koşu dört ardışık turdur. Her koşu başlangıcında F = 10 ve S = 20 alınır. Tur değişiminde fiziksel durum korunur. Yeni dizi için konuma bağlı bellek izleri ve hata geçmişi sıfırlanır. A2 ve A3'ün çalışma stratejisi deneyimi aynı koşuda devam eder.
+- Her ajan kendi durum kopyasını kullanır. Aynı tohum için geri çağırma gürültüsünü tur, blok, deneme ve konuma göre eşleyin. Keşif ve kural seçimi için ayrı rastgele sayı akışları kullanın. Böylece bir ajanın fazladan seçim yapması sonraki hataların rastgeleliğini kaydırmaz.
+- İlk dört saat zorunludur. Sonraki 88 blokta her ajana aynı süre ve eylem başına aynı deneme bütçesi verilir. Seçimler değiştikçe toplam prova sayısı, F ve S değişebilir. Sabit programda bu fark oluşmamalıdır.
+- Cevap anahtarını yalnızca ortam okur. İzleme ve öğretim sırasında izinli hareketler gösterilir. Tam deneme bitince doğruluk ve hata konumları açıklanır. Sahne sırasında ipucu, düzeltme veya yeniden deneme yoktur.
+- Bellek izleri geçen süreyle aynı yarı ömür üzerinden zayıflar. Bu işlem her ajanın hareket belleğine uygulanır. Çalışma stratejisini temsil eden kurallar ve Q değerleri hareket izi değildir. Yorgunluk ve uyku baskısının ortak çarpanı geri çağırma olasılığına bir kez uygulanır. Puan sonradan düşürülmez.
+- T0–T4 ölçümlerini 1, 4, 12, 24 ve 36. saatlerde durumun kopyası üzerinde alın. Bu ölçümler zaman tüketmez, uyandırmaz, geri bildirim vermez ve eğitim akışının rastgele sayılarını değiştirmez. T5 doğrudan 48. saatteki performanstır. Sahne yükünü puanlamadan sonra ekleyin.
+- T0–T4 eğrileri, uyku ve prova süreleri ile sahne öncesi yorgunluk, ana sonucu yorumlamak için kaydedilir. Turlar hem sıra hem zorluk açısından değiştiğinden tur farkı tek başına öğrenmeyi göstermez.
+
+## Uygulamadan önce ekip kararı gerekenler
+
+Her eylemde kaç deneme yapılacağı, bir gözlemin bellek izini ne kadar güçlendireceği ve o izden nasıl cevap üretileceği henüz belirlenmedi. Bu değerler ve ajan belgesindeki eşikler ana deneye geçmeden önce sabitlenmelidir. Pilot koşular ana sonuçlara eklenmemelidir.

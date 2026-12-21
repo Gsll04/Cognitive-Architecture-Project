@@ -14,16 +14,10 @@ motions ve frames ölçümden türemiştir. Hareketlerin sıralaması, adaylar, 
 |---|---|
 | [Sumers ve ark., Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) | Çalışma ve uzun süreli bellek, iç eylem ve dış hareket ayrımı. Dil ajanından dans görevine uyarlama bize ait. |
 | [Sun, Merrill ve Peterson, 2001](https://homepages.hass.rpi.edu/rsun/sun.cs01.pdf) | CLARION'da örtük öğrenme ve açık kuralların etkileşimi. Bu paket ilgili girişleri ve karar kayıtlarını tanımlar. |
-| [Schmid ve ark., 2020](https://pubmed.ncbi.nlm.nih.gov/32730847/) | Meta-analizde uyku sonrası motor bellek kazanımı ortalamada küçük. Bu yüzden pekişme sınırlı ve sıfır etkili kontrol var. İnsanlardaki etki büyüklüğü simülasyon katsayısına çevrilmedi. |
 | [Borbély, 2022](https://pubmed.ncbi.nlm.nih.gov/35502706/) | Uyanıklık ve uyku boyunca değişen uyku baskısı. İki süreçli modelin yalnız homeostatik fikrinden yararlanıldı. |
-| [Wixted, 2004](https://doi.org/10.1146/annurev.psych.55.090902.141555) | Unutma ve girişim ayrı sınanır. Üstel biçim ve yarı ömürler pilot varsayımlarıdır. |
-| [Branscheidt ve ark., 2019](https://pubmed.ncbi.nlm.nih.gov/30832766/) | Yorgunluğun beceri öğrenmesini etkileyebildiği deneyler. Biz doğrudan uygulamaya etki koyduk. Kalıcı etkiyi varsaymadık. |
-| [Wulf ve Lewthwaite, 2016](https://pubmed.ncbi.nlm.nih.gov/26833314/) | Beklenti ve özerklik motivasyon değişkenlerini gerekçelendirir. Güncelleme hızları bize aittir. |
-| [Nieuwenhuys ve Oudejans](https://pubmed.ncbi.nlm.nih.gov/22038472/) | Kaygı ve algısal motor performans ilişkisi. Burada tek yönlü maliyet bir hipotezdir. |
-| [Nelson ve Narens, 1994](https://sites.socsci.uci.edu/~lnarens/1994/Nelson%26Narens_Book%20Chapter_1994.pdf) | İzleme ile kontrolü ayırdık. Güven hatası izleme, çalışma seçimi kontroldür. |
-| [Human sensorimotor learning](https://pubmed.ncbi.nlm.nih.gov/21764294/) | Geri bildirimden yararlanma ve beceri edinimi için çerçeve. Yedi hata sınıfı projeye özgüdür. |
-| [Transfer in Motor Sequence Learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC4656827/) | Paylaşılan dizi yapısı ve öğrenme bağlamı aktarımı etkileyebilir. Aynı ve rakip geçişleri ayrı kaydediyoruz. |
+| [Wixted, 2004](https://doi.org/10.1146/annurev.psych.55.090902.141555) | Hareket izinin zamanla zayıflaması için kavramsal kaynak. Üstel biçim ve 48 saatlik yarı ömür proje varsayımlarıdır. |
+| [Branscheidt ve ark., 2019](https://pubmed.ncbi.nlm.nih.gov/30832766/) | Yorgunluğun beceri öğrenmesini etkileyebildiği deneyler. Bu projede önerilen etki yalnızca o anki hatırlama olasılığına uygulanır. |
 
-## Hangi değerler değiştirilebilir?
+## Proje varsayımları
 
-Kişilik, bellek, duygu, zaman sabitleri, yük değişimleri ve ödül tercihleri pilot varsayımlarıdır. Varsayılanlar nötr adaylardan bir değişkeni ayırır. Maksimum etki sınırları tek bir unsurun sonuçları belirlemesini azaltmak için kullanılır. Hedefe göre sonuç üretmeyin. Önce sabit planı, ardından serbest koşulu deneyin. Sonuç yalnız dar bir ayar aralığında görülüyorsa bunu raporlayın. Başlama saati, iki kişilik kontenjan, jüri eşikleri ve ağırlıklar senaryo tercihleridir. 48 saat ve eğitim blokları ekip kararlarıdır.
+Dört turluk takvim ve ilk dört saatin dağılımı ekip kararıdır. Uyku zaman sabitleri, yorgunluk değişimleri, bellek kapasitesi, karar eşikleri, güven ve öğrenme katsayıları pilot önerileridir. Bu sayılar kaynaklardaki insan ölçümlerinden çıkarılmadı. [Ajan tasarımı](../agents/README.md) ve [deney protokolü](PROTOKOL.md) hangi değerlerin nasıl kullanılacağını açıklar.

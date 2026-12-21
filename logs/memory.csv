@@ -1,1 +1,1 @@
-run_id,seed,experiment,level,agent,round,slot,trial,step,memory_type,key,old_value,new_value
+run_id,round,slot,step,strength_before,strength_after

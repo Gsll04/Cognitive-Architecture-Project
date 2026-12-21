@@ -1,7 +1,2 @@
-id,motor_prior,fatigue,load_factor,recovery_factor,overwork_min
-A1,0.5,10,1,1,90
-A2,0.5,10,1,1,90
-A3,0.5,10,1,1,90
-B1,0.5,10,1,1,90
-B2,0.75,10,1,1,90
-B3,0.5,10,1,1,90
+initial_fatigue
+10

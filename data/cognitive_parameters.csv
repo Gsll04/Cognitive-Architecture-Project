@@ -1,7 +1,2 @@
-id,wm_chunks,learning_rate,exploration,half_life_h,error_awareness
-A1,4,0.15,0.1,48,0.6
-A2,4,0.15,0.1,48,0.6
-A3,4,0.15,0.1,48,0.6
-B1,4,0.15,0.1,48,0.6
-B2,4,0.15,0.1,48,0.6
-B3,4,0.15,0.1,48,0.6
+wm_chunks,half_life_h
+4,48

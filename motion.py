@@ -72,30 +72,9 @@ def generate():
         "motion_qc", "motion frames min_delta max_delta mean_delta torso_scale", checks
     )
 
-    def rank(d, m):
-        return sorted(d, key=d.__getitem__).index(m) / (len(d) - 1)
-
-    variability = {
-        m: st.mean(mean_dist(a, b) for a, b in zip(v, v[15:])) for m, v in poses.items()
-    }
-    write(
-        "movement_difficulty",
-        "motion speed_torso_s displacement_250ms motor_index",
-        [
-            (
-                m,
-                speeds[m],
-                variability[m],
-                0.5 * (rank(speeds, m) + rank(variability, m)),
-            )
-            for m in meta
-        ],
-    )
     links = {}
-    rows = []
     for a, x in poses.items():
         for b, y in poses.items():
-            shape = st.fmean(mean_dist(x[t], y[t]) for t in range(0, 180, 6))
             gap = mean_dist(x[-1], y[0])
             dv = mean_dist(velocity(x[-1], x[-4]), velocity(y[3], y[0])) / 3
             same = int(
@@ -103,10 +82,6 @@ def generate():
                 and meta[a]["end_exclusive"] == meta[b]["start_frame"]
             )
             links[a, b] = (gap, dv, same, gap + 3 * dv)
-            rows.append((a, b, math.exp(-shape), gap, dv, same, gap + 3 * dv))
-    write(
-        "movement_similarity", "src dst similarity gap delta_velocity native cost", rows
-    )
     # Keep each six-second half phrase intact. Build a nested library ordered by speed.
     halves = []
     for g in groups.values():
@@ -114,13 +89,11 @@ def generate():
         halves.extend([g[:2], g[2:]])
     halves.sort(key=lambda h: sum(speeds[m] for m in h))
     rnd = random.Random(404)
-    previous = set()
     now = 0
     steps = []
     transitions = []
     rounds = []
     schedule = []
-    transfer = []
     for r, (count, k, level) in enumerate(
         [(15, 3, "easy"), (20, 6, "medium"), (25, 10, "medium_hard"), (30, 15, "hard")],
         1,
@@ -163,17 +136,6 @@ def generate():
         order = min((candidate() for _ in range(3500)), key=objective)
         seq = [m for i in order for m in halves[i]]
         pairs = list(itertools.pairwise(seq))
-        for a, b in sorted(set(pairs)):
-            transfer.append(
-                (
-                    r,
-                    a,
-                    b,
-                    pairs.count((a, b)),
-                    int((a, b) in previous),
-                    int(any(x == a and y != b for x, y in previous)),
-                )
-            )
         for i, m in enumerate(seq):
             steps.append((r, i + 1, 3 * i, 3 * i + 3, m, i // 2 + 1))
             if i:
@@ -202,12 +164,10 @@ def generate():
                 3 * len(seq),
                 len(set(seq)),
                 len(set(pairs)),
-                len(set(pairs) & previous),
                 st.mean(speeds[m] for m in seq),
                 sum(links[p][2] for p in pairs),
             ]
         )
-        previous = set(pairs)
         for t in range(97):
             action = (
                 "observe"
@@ -226,7 +186,7 @@ def generate():
         now += 172800 + len(seq) * 3
     write(
         "rounds",
-        "round level start_s show_s steps duration_s unique_motions transitions shared_previous avg_speed native_edges",
+        "round level start_s show_s steps duration_s unique_motions transitions avg_speed native_edges",
         rounds,
     )
     write("schedule", "round slot global_start_s duration_s action", schedule)
@@ -236,7 +196,6 @@ def generate():
         "round from_step to_step src dst gap delta_velocity native status",
         transitions,
     )
-    write("transfer_map", "round src dst occurrences familiar competing", transfer)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
-slot_start,slot_end,focus,feedback
-4,5,order,show_first_mismatch
-5,6,pose,demonstrate_largest_joint_error
-6,7,timing,show_time_offset
-7,8,integration,retry_and_compare
+slot,focus,cue
+4,order,show_first_mismatch
+5,omission,show_missing
+6,repeat,mark_duplicate
+7,integration,retry_and_compare

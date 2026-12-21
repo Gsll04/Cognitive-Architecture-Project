@@ -1,1 +1,1 @@
-run_id,seed,experiment,level,agent,round,slot,trial,step,target_motion,error_type,pose_error,timing_ms,cue,reward
+run_id,round,slot,trial,step,error_type,cue
