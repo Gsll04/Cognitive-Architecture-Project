@@ -1,0 +1,7 @@
+probe,slot,timing
+T0,2,before
+T1,8,before
+T2,24,before
+T3,48,before
+T4,72,before
+T5,96,during
