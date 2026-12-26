@@ -12,7 +12,7 @@ Her serbest blokta ajan durumunu gözlemler, geçmiş denemelerden ilgili bilgil
 
 | Bileşen | Ajanın kullandığı bilgi veya yaptığı işlem |
 |---|---|
-| Çalışma belleği | Yorgunluk, uyku baskısı, kalan süre, son tam denemenin doğruluğu ve tekrarlanan hata konumu |
+| Çalışma belleği | Fiziksel ve bilişsel yorgunluk, uyku baskısı, kalan süre, son tam denemenin doğruluğu ve tekrarlanan hata konumu |
 | Episodik bellek | Bu turda hangi blokta ne çalışıldığı ve hangi konumlarda hata yapıldığı |
 | Semantik bellek | Hareket kimliklerinin anlamları, görev talimatları ve izinli eylemler |
 | Prosedürel bellek | A1'de çalışma kuralları, A2'de öğrenilen eylem değerleri, A3'te ikisi ve kurallara duyulan güven |
@@ -41,16 +41,22 @@ Bu mekanizma henüz tasarım aşamasındadır. [Karar kuralları ve güncelleme 
 
 **Teknik kontrol.** Sabit koşulda seçim ve strateji güncellemeleri atlanır. Aynı tohum için üç ajanın gözlemleri, hareket belleği, durumları ve cevapları aynı olmalıdır. Bir fark çıkarsa ana deneyi yorumlamadan önce nedeni bulunmalıdır. Bu eşitlik H1 için kanıt sayılmaz.
 
+## Koreografi koşulu
+
+Her turda bütün ajanlar aynı geliştirilmiş koreografiyi kullanır. Önceki dizilim ve rastgele permütasyonlar ayrı bir koreografi üretim karşılaştırması içindir; ana deneyde ek ajan koşulu değildir. Dört turun grup tekrarları, süreleri ve hareket çeşitliliği değişmez. Hareket yoğunluğu ve motifler kompozisyon seçimini etkiler; ortamın öğrenme, unutma veya fiziksel yük katsayılarına eklenmez. [Koreografi algoritması ve ölçümleri](KOREOGRAFI.md).
+
 ## Uygulama sözleşmesi
 
-- Bir koşu dört ardışık turdur. Her koşu başlangıcında F = 10 ve S = 20 alınır. Tur değişiminde fiziksel durum korunur. Yeni dizi için konuma bağlı bellek izleri ve hata geçmişi sıfırlanır. A2 ve A3'ün çalışma stratejisi deneyimi aynı koşuda devam eder.
+- Bir koşu dört ayrı 48 saatlik hazırlık görevinden oluşur; takvim indeksi olarak toplam saat ilerler. Her turun başlangıcında F = 10, C = 10 ve S = 20 alınır. Yeni dizi için konuma bağlı bellek izleri, bellek kararlılığı ve hata geçmişi sıfırlanır. Performans sonrası yük kaydedilir ancak sonraki turun başlangıcına aktarılmaz. A2 ve A3'ün çalışma stratejisi deneyimi aynı koşuda devam eder.
 - Her ajan kendi durum kopyasını kullanır. Aynı tohum için geri çağırma gürültüsünü tur, blok, deneme ve konuma göre eşleyin. Keşif ve kural seçimi için ayrı rastgele sayı akışları kullanın. Böylece bir ajanın fazladan seçim yapması sonraki hataların rastgeleliğini kaydırmaz.
-- İlk dört saat zorunludur. Sonraki 88 blokta her ajana aynı süre ve eylem başına aynı deneme bütçesi verilir. Seçimler değiştikçe toplam prova sayısı, F ve S değişebilir. Sabit programda bu fark oluşmamalıdır.
+- İlk dört saat zorunludur: iki gözlem, iki kendi kendine deneme ve dört eğitmenli blok. Sonraki 88 blokta her ajana aynı süre ve eylem başına aynı temsilî deneme bütçesi verilir. Tüm diziyi kapsayan öğrenme katsayısı 30 / hareket sayısı ile ölçeklenir; hedefli çalışma iki konuma odaklandığı için bu ölçek uygulanmaz. Seçimler değiştikçe toplam prova sayısı, F, C ve S değişebilir. Sabit programda bu fark oluşmamalıdır.
 - Cevap anahtarını yalnızca ortam okur. İzleme ve öğretim sırasında izinli hareketler gösterilir. Tam deneme bitince doğruluk ve hata konumları açıklanır. Sahne sırasında ipucu, düzeltme veya yeniden deneme yoktur.
-- Bellek izleri geçen süreyle aynı yarı ömür üzerinden zayıflar. Bu işlem her ajanın hareket belleğine uygulanır. Çalışma stratejisini temsil eden kurallar ve Q değerleri hareket izi değildir. Yorgunluk ve uyku baskısının ortak çarpanı geri çağırma olasılığına bir kez uygulanır. Puan sonradan düşürülmez.
+- Bellek izleri geçen süreyle zayıflar. Başarılı ve aralıklı geri çağırmalar ile kararlılık kazanıldıkça izin yarı ömrü 48 saatten en fazla 120 saate uzar. Uyku baskısı 65'i aşarsa blok sonunda yeni öğrenme katsayısı logaritmik olarak azalır; bu kodlama/pekiştirme etkisi, geri çağırmada kullanılan hazır oluş cezasından ayrıdır. Bu kurallar her ajanın hareket belleğine aynı şekilde uygulanır. Çalışma stratejisini temsil eden kurallar ve Q değerleri hareket izi değildir. Fiziksel ve bilişsel yorgunluk ile uyku baskısının ortak çarpanı geri çağırma olasılığına bir kez uygulanır. Puan sonradan düşürülmez.
 - T0–T4 ölçümlerini 1, 4, 12, 24 ve 36. saatlerde durumun kopyası üzerinde alın. Bu ölçümler zaman tüketmez, uyandırmaz, geri bildirim vermez ve eğitim akışının rastgele sayılarını değiştirmez. T5 doğrudan 48. saatteki performanstır. Sahne yükünü puanlamadan sonra ekleyin.
-- T0–T4 eğrileri, uyku ve prova süreleri ile sahne öncesi yorgunluk, ana sonucu yorumlamak için kaydedilir. Turlar hem sıra hem zorluk açısından değiştiğinden tur farkı tek başına öğrenmeyi göstermez.
+- T0–T4 eğrileri, uyku ve prova süreleri ile sahne öncesi fiziksel ve bilişsel yorgunluk, ana sonucu yorumlamak için kaydedilir. Turlarda fiziksel başlangıç koşulları aynı olsa da koreografi, zorluk ve birikmiş strateji deneyimi değiştiğinden tur farkı tek başına strateji öğrenmesini göstermez.
 
-## Uygulamadan önce ekip kararı gerekenler
+## Uygulanan ortak bellek modeli ve pilot sınırı
 
-Her eylemde kaç deneme yapılacağı, bir gözlemin bellek izini ne kadar güçlendireceği ve o izden nasıl cevap üretileceği henüz belirlenmedi. Bu değerler ve ajan belgesindeki eşikler ana deneye geçmeden önce sabitlenmelidir. Pilot koşular ana sonuçlara eklenmemelidir.
+[Ortam arayüzü ve parametreler](ENVIRONMENT_API.md), konuma bağlı öğrenmeyi, yanlış geri çağırma üretimini ve eylemlerin yorgunluk etkilerini açıklar. Kod, bir tam deneme veya zihinsel tekrar bloğunda bir temsilî geri çağırma üretir; fiziksel olarak kaç kez bütün koreografinin yapıldığını ölçtüğümüz anlamına gelmez. Dinlenme ve uyku sırasında bellek zayıflamaya devam eder. Uyku için ayrı konsolidasyon bonusu yoktur.
+
+Ortamın ilk sürümündeki katsayılar ve ajan belgesindeki eşikler ana deneye geçmeden önce pilotlarla değerlendirilip sabitlenmelidir. Pilot koşular ana sonuçlara eklenmemelidir. Hipotezi desteklemek amacıyla sonuç görüldükten sonra katsayı seçilmemelidir.

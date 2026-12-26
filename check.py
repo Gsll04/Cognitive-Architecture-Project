@@ -2,9 +2,11 @@
 
 import itertools
 import math
+import statistics as st
 from collections import Counter
 
 import environment as env
+from composition import METHODS, RANDOM_SEEDS, metrics, normalized_energy, plan as composition_plan, random_order, source_metrics
 import manifest
 from motion import ROOT, read
 from tables import LOGS
@@ -32,37 +34,86 @@ def inputs():
         counts[m] += 1
     assert counts == {m: 180 for m in clips}
     assert {r["motion"] for r in read("motion_qc")} == set(clips)
-    steps = read("choreography")
-    edges = read("transitions")
-    assert len(steps) == 180 and len(edges) == 176
+    groups = {r["group"]: (r["motion_1"], r["motion_2"]) for r in read("composition_groups")}
+    assert len(groups) == 20 and set(itertools.chain.from_iterable(groups.values())) == set(clips)
+    for pair in groups.values():
+        a, b = map(clips.__getitem__, pair)
+        assert a["source_file"] == b["source_file"] and a["end_exclusive"] == b["start_frame"]
+    by_pair = {pair: group for group, pair in groups.items()}
+    group_sources = {g: clips[pair[0]]["source_file"] for g, pair in groups.items()}
+    speeds = {g: st.fmean(float(clips[m]["limb_speed"]) for m in pair) for g, pair in groups.items()}
+    plans = read("composition_plan")
+    comparison = {(int(x["round"]), x["method"]): x for x in read("composition_comparison")}
+    random_trials = read("composition_random_trials")
+    assert len(plans) == 270 and len(comparison) == 12
+    assert len(random_trials) == 120
+    assert {(int(x["round"]), int(x["seed"])) for x in random_trials} == {
+        (r, seed) for r in range(1, 5) for seed in RANDOM_SEEDS}
     cuts = set()
-    for i, n in enumerate((30, 40, 50, 60), 1):
-        seq = [r for r in steps if int(r["round"]) == i]
-        ids = [r["motion"] for r in seq]
-        assert len(ids) == n and set(ids) <= set(clips)
-        assert len(set(ids)) == (6, 12, 20, 30)[i - 1]
-        assert len(set(itertools.pairwise(ids))) == (6, 20, 30, 43)[i - 1]
-        for j, x in enumerate(seq):
-            assert [int(x[k]) for k in ("step", "start_s", "end_s")] == [
-                j + 1,
-                3 * j,
-                3 * j + 3,
-            ]
-        links = [r for r in edges if int(r["round"]) == i]
-        assert len(links) == n - 1
-        for j, e in enumerate(links, 1):
-            assert (e["src"], e["dst"]) == (ids[j - 1], ids[j])
-            a, b = clips[e["src"]], clips[e["dst"]]
-            native = (
-                a["source_file"] == b["source_file"]
-                and a["end_exclusive"] == b["start_frame"]
-            )
-            assert int(e["native"]) == int(native)
-            if not native:
-                cuts.add((i, 180 * j))
-    assert len(cuts) == 67 and cuts == {
-        (int(x["round"]), int(x["boundary_frame"])) for x in read("preview_qc")
-    }
+    references = {}
+    for method in METHODS:
+        suffix = "" if method == "composed" else "_" + method
+        steps = read("choreography" + suffix)
+        edges = read("transitions" + suffix)
+        assert len(steps) == 180 and len(edges) == 176
+        for i, n in enumerate((30, 40, 50, 60), 1):
+            seq = [r for r in steps if int(r["round"]) == i]
+            ids = [r["motion"] for r in seq]
+            assert len(ids) == n and set(ids) <= set(clips)
+            assert len(set(ids)) == (6, 12, 20, 30)[i - 1]
+            order = [by_pair[tuple(ids[j:j + 2])] for j in range(0, n, 2)]
+            if method == "reference":
+                references[i] = order
+            else:
+                assert Counter(order) == Counter(references[i])
+            if method == "random":
+                assert order == random_order(references[i], RANDOM_SEEDS[0] + i)
+            for j, x in enumerate(seq):
+                assert [int(x[k]) for k in ("step", "start_s", "end_s", "phrase")] == [
+                    j + 1, 3 * j, 3 * j + 3, j // 2 + 1]
+            links = [r for r in edges if int(r["round"]) == i]
+            assert len(links) == n - 1
+            boundary_costs, all_costs = {}, []
+            for j, e in enumerate(links, 1):
+                assert (int(e["from_step"]), int(e["to_step"])) == (j, j + 1)
+                assert (e["src"], e["dst"]) == (ids[j - 1], ids[j])
+                a, b = clips[e["src"]], clips[e["dst"]]
+                native = a["source_file"] == b["source_file"] and a["end_exclusive"] == b["start_frame"]
+                assert int(e["native"]) == int(native)
+                cost = float(e["gap"]) + 3 * float(e["delta_velocity"])
+                all_costs.append(cost)
+                if j % 2 == 0:
+                    boundary_costs[order[j // 2 - 1], order[j // 2]] = cost
+                else:
+                    assert native
+                if not native and method == "composed":
+                    cuts.add((i, 180 * j))
+            energy = normalized_energy(order, speeds)
+            measured = {**metrics(order, i, boundary_costs, energy), **source_metrics(order, group_sources)}
+            expected = comparison[i, method]
+            for field, value in {**measured, "mean_cost": st.fmean(all_costs),
+                                 "max_cost": max(all_costs)}.items():
+                assert math.isclose(float(expected[field]), value, abs_tol=1e-6), (i, method, field)
+            assert int(expected["multiset_preserved"]) == int(expected["group_integrity"]) == 1
+            if method == "composed":
+                assert measured["adjacent_repeats"] == 0
+                if i <= 2:
+                    assert measured["intro_closing_motifs"] >= 1
+                else:
+                    assert measured["chorus_repeat_ok"] == 1
+                    assert measured["dance_break_distinct"] == measured["dance_break_peak_ok"] == measured["dance_break_floor_ok"] == measured["chorus_floor_ok"] == measured["prep_peak_ok"] == measured["intro_accent_ok"] == 1
+                assert measured["section_profile_ok"] == 1
+                assert measured["max_source_run"] <= (3 if i == 1 else 2)
+                summary = read("rounds")[i - 1]
+                assert int(summary["transitions"]) == len(set(itertools.pairwise(ids)))
+                assert int(summary["native_edges"]) == sum(int(e["native"]) for e in links)
+            rows = [x for x in plans if int(x["round"]) == i and x["method"] == method]
+            assert len(rows) == len(order)
+            for j, (row, group, (section, target)) in enumerate(zip(rows, order, composition_plan(i)), 1):
+                assert (int(row["phrase"]), row["group"], row["section"]) == (j, group, section)
+                assert math.isclose(float(row["target_energy"]), target, abs_tol=1e-6)
+                assert math.isclose(float(row["normalized_energy"]), energy[group], abs_tol=1e-6)
+    assert cuts == {(int(x["round"]), int(x["boundary_frame"])) for x in read("preview_qc")}
 
 
 def plan():
@@ -103,6 +154,7 @@ def timeline():
     rejects(env.advance, state, 1, 1, "observe", schedule="fixed")
     for i, r in enumerate(read("rounds"), 1):
         start = state["clock_s"]
+        state = {**env.initial(), "clock_s": start}
         assert int(r["start_s"]) == start and int(r["show_s"]) == start + 172800
         for t, action in enumerate(
             ["observe"] * 2
@@ -132,6 +184,8 @@ def timeline():
                         < rest["sleep_pressure"]
                     )
                     assert rest["fatigue"] < state["fatigue"]
+                    assert rest["cognitive_fatigue"] <= state["cognitive_fatigue"]
+                    assert sleep["cognitive_fatigue"] <= state["cognitive_fatigue"]
             else:
                 assert fixed == free == (action,)
             next_state = env.advance(state, i, t, fixed[0], schedule="fixed")
@@ -139,6 +193,7 @@ def timeline():
             if t == 96:
                 assert (
                     next_state["fatigue"] > state["fatigue"]
+                    and next_state["cognitive_fatigue"] > state["cognitive_fatigue"]
                     and next_state["sleep_pressure"] > state["sleep_pressure"]
                 )
             state = next_state
@@ -149,7 +204,20 @@ def scoring():
     assert env.memory(1, 48) == 0.5 and env.memory(0.4, 0) == 0.4
     rejects(env.memory, 1, -1)
     assert env.readiness(env.initial()) == 1
-    assert math.isclose(env.readiness({"fatigue": 100, "sleep_pressure": 100}), 0.4)
+    assert math.isclose(
+        env.readiness({"fatigue": 100, "cognitive_fatigue": 100, "sleep_pressure": 100}),
+        0.4,
+    )
+    assert math.isclose(env.strengthen(0.4, 0.12), 0.472)
+    assert math.isclose(env.learning_rate("observe_alpha", 60), 0.04)
+    assert env.learning_rate("targeted_alpha", 60, targeted=True) == 0.25
+    assert env.learning_efficiency(65) == 1
+    assert math.isclose(env.learning_efficiency(100), 0.65)
+    assert math.isclose(env.learning_rate("observe_alpha", 30, sleep_pressure=100), 0.052)
+    assert env.trace_half_life(0) == 48 and env.trace_half_life(6) == 120
+    assert env.memory(1, 48, 6) > env.memory(1, 48, 0)
+    assert env.memory(1, 120, 6) == 0.5
+    rejects(env.trace_half_life, 7)
     assert env.recall_accuracy(["a", "b", "a"], ["a", None, "a"]) == 2 / 3
     assert env.recall_accuracy(["a", "b"], ["b", "a"]) == 0
     rejects(env.recall_accuracy, [], [])

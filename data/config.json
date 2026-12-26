@@ -9,8 +9,10 @@
   ],
   "fatigue_warning": 70,
   "sleep_warning": 65,
-  "max_fatigue_penalty": 0.35,
-  "max_sleep_penalty": 0.25,
+  "cognitive_warning": 65,
+  "max_fatigue_penalty": 0.2,
+  "max_cognitive_penalty": 0.25,
+  "max_sleep_penalty": 0.15,
   "show_fatigue_per_min": 2,
-  "show_sleep_event": 1
+  "show_cognitive_per_min": 2
 }

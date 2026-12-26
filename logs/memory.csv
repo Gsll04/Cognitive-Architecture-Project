@@ -1,1 +1,1 @@
-run_id,round,slot,step,strength_before,strength_after
+run_id,round,slot,step,strength_before,strength_after,stability_evidence_before,stability_evidence_after
