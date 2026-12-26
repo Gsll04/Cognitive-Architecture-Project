@@ -196,13 +196,19 @@ maksimum kararlılığa ulaşan konum oranı ve 44 saatlik süreçteki öğrenme
 eylemlerinin ortalama öğrenme verimi yer alır. Yeni mekanizmalar dahil
 25 birim testi ve tanısal pilot kontrolleri başarılıdır.
 
+## Son koreografiyle pilot doğrulaması
+
+Koreografi üretimi son biçimine ulaştığında ortam katsayıları değiştirilmeden aynı pilot tekrarlandı. `results/pilot-final-choreography/` altında 528 performans satırı, 11 program özeti ve 30 duyarlılık özeti bulunur. Duyarlılık özetlerinin 10'u varsayılan, 20'si alternatif parametre-program birleşimidir. Üç CSV dosyası da önceki `results/pilot-memory-v2/` çıktılarıyla bayt düzeyinde eşittir. Bu, bu ölçümlerde son koreografi değişikliğinden kaynaklanan bir fark gözlenmediğini gösterir; hareketin görsel akışı veya insan öğrenmesi hakkında sonuç vermez. A1, A2 ve A3 çalıştırılmadı.
+
+26 Aralık 2026 değerlendirmesinde `check.py` ve dokuz koreografi, 25 ortam birim testi yeniden çalıştırıldı; 34 testin tamamı geçti. Bu sonuçlar teknik teslim kanıtıdır. Ana deney öncesinde parametreler ve koreografi cevap anahtarı ekipçe sabitlenmelidir.
+
 ## Yeniden çalıştırma
 
 Betiği repo kökünde Python 3.10 veya üzeriyle çalıştırın:
 
 ```bash
-python3 -B pilot_environment.py --sensitivity
+python3 -B pilot_environment.py --sensitivity --output results/pilot-final-choreography
 ```
 
-Betiğin güncel yapılandırmadaki çıktıları Git tarafından dışlanan `results/pilot-memory-v2/` klasöründe
+Bu komutun çıktıları Git tarafından dışlanan `results/pilot-final-choreography/` klasöründe
 `performances.csv`, `summary.csv` ve `sensitivity.csv` olarak üretilir.

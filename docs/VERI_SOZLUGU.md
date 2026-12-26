@@ -2,6 +2,8 @@
 
 [Genel bakış](../README.md) · [Protokol](PROTOKOL.md)
 
+`frames.csv`, `motions.csv` ve `sources.csv` AIST++ anotasyonlarının kesilmiş/türetilmiş kayıtlarıdır. Diğer deney girdileri ve kompozisyon dizileri proje tarafından oluşturulur. `logs/` boş şablonları, Git dışındaki `results/` üretilmiş pilot/deney kayıtlarını tutar. `sources.csv` içinde `matched_6dp` koordinatların altı ondalıkta kaynakla eşleştiğini, `not_excluded` ise kaynak kimliğinin sabit AIST++ v1.0 dışlama listesinde bulunmadığını belirtir. Kaynak ve deney sonuçları birbirinin yerine kullanılmaz.
+
 CSV dosyaları UTF-8 ve virgül ayrımlıdır. Süreler `_s` ile saniye, `_h` ile saat cinsinden verilir. Tur ve hareket sırası 1'den, kare ve yarım saatlik blok (`slot`) 0'dan başlar. `end_exclusive` aralığa dahil edilmez.
 
 ## data/ altındaki girdiler ve üretilen tablolar
@@ -9,6 +11,7 @@ CSV dosyaları UTF-8 ve virgül ayrımlıdır. Süreler `_s` ile saniye, `_h` il
 | Dosya | İçerik |
 |---|---|
 | sources.csv | Kaynak dosya adı, SHA-256 özeti, kare sayısı, kullanılan alan ve doğrulama durumu |
+| aist_ignore_list.txt | AIST++ v1.0 dışlama listesi; 45 benzersiz kimlik, satır boşlukları temizlenmiş; kaynak doğrulamasında kullanılır |
 | motions.csv | Parça kimliği, kaynak kare aralığı, saniyedeki kare sayısı, uzuv hızı ve hız çeyreği |
 | frames.csv | Her parça için 180 kare, her kare için 17 eklemin x, y, z koordinatları |
 | motion_qc.csv | Parça başına kare değişimleri ve gövde ölçeği |

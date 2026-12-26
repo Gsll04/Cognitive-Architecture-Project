@@ -57,7 +57,7 @@ Rastgele yöntem 1404 + tur tohumuyla görsel örnek üretir; 1404–1433 taban 
 | 4 | 0,2496 / 0,2831 / 0,2543 | 0,5910 / 0,6956 / 0,5767 | 0,3517 / 0,3502 / 0,2341 |
 
 
-Geliştirilmiş yöntemin tüm turlarda kendi hedef yoğunluk profiline sapması referanstan daha düşüktür. Ancak geçiş maliyeti ile kompozisyon arasında ödünleşim vardır; geliştirilmiş ortalama geçiş maliyeti her turda referans maliyetinin altına inmemiştir. Tüm hareket ve grup tekrarları korunur, aynı grup bitişik tekrar etmez.
+Geliştirilmiş yöntemin tüm turlarda kendi hedef yoğunluk profiline sapması hem referanstan hem rastgele kontrol ortalamasından daha düşüktür. Rastgele kontrol ortalamasına göre tur 2–4’te hem ortalama hem maksimum geçiş maliyeti azalır; tur 1’de ikisi de artar. Eski referansa göre ortalama geçiş maliyeti dört turda da artar; maksimum maliyet tur 2–4’te azalırken tur 1’de artar. Bu nedenle yeni yöntem yalnız geçiş maliyetini en aza indiren bir yöntem olarak sunulamaz. Geçiş maliyeti ile kompozisyon kuralları arasında ödünleşim vardır. Tüm hareket ve grup tekrarları korunur, aynı grup bitişik tekrar etmez.
 
 | Bölüm | Tur 3 gerçekleşen yoğunluk | Tur 4 gerçekleşen yoğunluk |
 |---|---:|---:|
@@ -80,7 +80,7 @@ Geliştirilmiş yöntemin tüm turlarda kendi hedef yoğunluk profiline sapması
 
 Geliştirilmiş koreografideki 74 kaynak dışı geçiş için 0,6 saniyelik ortak pencerede normal kesit hariç ortalama kare farkı ham görüntüde 0,02212, aynı süreli sabit-poz yumuşatmada 0,01078, hareketli geçişte 0,02250 bulundu. Kesitteki ortalama ani kare farkı hamda 0,37865, hareketli geçişte 0,02122 oldu; 74 kesidin tamamında azaldı. Bu, hareket miktarının sabit-poz yumuşatmaya göre daha iyi korunduğunu gösteren önizleme kontrolleridir. Müzik temposu, gerçek dansçının hareketi veya sanatsal kalite ölçümü değildir. Yumuşatılmış/düzeltilmiş kareler ölçüm veya cevap anahtarı olarak kullanılmaz.
 
-`python3 -B check.py` ve `python3 -B -m unittest -v test_composition test_environment` başarıyla çalıştırıldı (34 test). `python3 -B pilot_environment.py --sensitivity --output results/pilot-stage-form` ile 528 pilot performans ve duyarlılık kontrolleri geçildi. Pilot CSV sonuçları önceki bellek-v2 sürümüyle bayt düzeyinde aynı çıktı; bu sonuç kompozisyonun öğrenme üzerinde etkisi olduğunu göstermez. Ana deney yapılmadı.
+`python3 -B check.py` ve `python3 -B -m unittest -v test_composition test_environment` başarıyla çalıştırıldı (34 test). `python3 -B pilot_environment.py --sensitivity --output results/pilot-final-choreography` ile 528 pilot performans ve duyarlılık kontrolleri tamamlandı. 26 Aralık 2026 incelemesinde bu klasördeki `summary.csv`, `performances.csv` ve `sensitivity.csv` dosyalarının `results/pilot-memory-v2/` altındaki karşılıklarıyla bayt düzeyinde aynı olduğu doğrulandı. Bu eşitlik yalnız kaydedilen pilot ölçütleri içindir; kompozisyonun insan öğrenmesine etkisini göstermez. Ana deney yapılmadı.
 
 ## Sınırlamalar
 

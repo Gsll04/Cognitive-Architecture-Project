@@ -9,6 +9,7 @@ import environment as env
 from composition import METHODS, RANDOM_SEEDS, metrics, normalized_energy, plan as composition_plan, random_order, source_metrics
 import manifest
 from motion import ROOT, read
+from provenance import validate_sources
 from tables import LOGS
 
 
@@ -21,7 +22,11 @@ def rejects(fn, *args, **kwargs):
 
 
 def inputs():
-    sources = {x["source_file"] for x in read("sources")}
+    source_rows = read("sources")
+    sources = {x["source_file"] for x in source_rows}
+    assert len(source_rows) == len(sources)
+    validate_sources(sources)
+    assert all(x["official_exclusion_check"] == "not_excluded" for x in source_rows)
     clips = {x["motion"]: x for x in read("motions")}
     assert len(sources) == 10 and len(clips) == 40
     assert {c["source_file"] for c in clips.values()} == sources

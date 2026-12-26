@@ -4,7 +4,7 @@
 
 Üç ajan aynı koreografileri öğrenir. **A1** sabit çalışma kurallarını izler. **A2** önceki seçimlerinin sonuçlarından öğrenir. **A3** kural önerisini deneyimden öğrendiği değerlerle birleştirir. Örneğin A1 yorgunluğu 80'e ulaşana kadar provayı sürdürebilir. Sahneye az kaldıysa toparlanmaya vakti yetmeyebilir. Kurallar doğru hareketi söylemez.
 
-[**Ajanların özellikleri, karar tablosu ve örnekler**](agents/README.md) · [Deney protokolü](docs/PROTOKOL.md) · [Veri sözlüğü](docs/VERI_SOZLUGU.md) · [Kaynaklar](docs/KAYNAKLAR.md)
+[**Ajanların özellikleri, karar tablosu ve örnekler**](agents/README.md) · [Deney protokolü](docs/PROTOKOL.md) · [Veri sözlüğü](docs/VERI_SOZLUGU.md) · [Kaynaklar](docs/KAYNAKLAR.md) · [Birinci kişi teslim durumu](docs/BIRINCI_KISI_TESLIM.md)
 
 ## Şu anda ne çalışıyor?
 
@@ -17,7 +17,7 @@ python3 -B check.py
 python3 -B -m unittest -v test_composition test_environment
 ```
 
-Windows'ta `python3` yerine `py -3` kullanabilirsiniz. Kontrol ve birim testleri, veri ve ortamın tutarlılığını sınar. Ajan politikalarını çalıştırmaz.
+Windows'ta `python3` yerine `py -3` kullanabilirsiniz. 26 Aralık 2026 kontrolünde veri doğrulaması ve 34 birim testi (9 koreografi, 25 ortam) geçti. Son koreografiyle 11 tanısal program × 12 pilot tohumu × 4 tur = 528 performans üretildi; pilot çıktı dosyaları önceki bellek-v2 pilotuyla bayt düzeyinde aynıdır. Kontroller gerçek ajan politikalarını çalıştırmaz. On kaynak kaydı AIST++ v1.0 dışlama listesine göre ayrıca doğrulandı; 45 dışlanan kimlikle kesişim yok. Ana deneyden önce ekipçe yapılandırma onayı ve ajan entegrasyon kontrolü tamamlanmalıdır.
 
 ## Bir turun akışı
 
@@ -36,11 +36,11 @@ Ana deneyde ajanlar kendi programını seçer. Teknik kontrolde üçü aynı pro
 
 | Tür | Dosyalar ve kullanım |
 |---|---|
-| Dış kaynaktan alınan | `frames.csv` tek bir dansçının 10 [AIST++](https://google.github.io/aistplusplus_dataset/download.html) kaydından alınan 3B koordinatları içerir. Google LLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Koordinatlar kesildi ve altı ondalığa yuvarlandı. |
+| Dış kaynaktan alınan | `frames.csv` tek bir dansçının 10 [AIST++](https://google.github.io/aistplusplus_dataset/download.html) kaydından alınan 3B koordinatları içerir. Google LLC tarafından [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ile lisanslanan AIST++ anotasyonlarından türetilmiştir. Koordinatlar kesildi ve altı ondalığa yuvarlandı. Orijinal video ve müzik bu pakete dahil değildir. |
 | Kaynaktan türetilen | `sources.csv` ve `motions.csv` kaynakları ve 40 parçayı tanımlar. `motion_qc.csv` kareler arasındaki değişimi özetler. |
 | Proje için oluşturulan | Dört koreografinin sırası, kompozisyon hedefleri ve geçişlerin seçimi, takvim, ajan tanımları, denenmek üzere önerilen parametreler ve koşu planı ekibin senaryosuna aittir. `transitions.csv` ve `preview_qc.csv` bu dizilerin koordinatlardan hesaplanan geçiş ölçülerini de içerir. |
 
-Kaggle satırlarıyla bu diziler arasında doğrulanmış bir eşleşme bulunmadığı için Kaggle puanları kullanılmadı. AIST++ resmî dışlama listesiyle kontrol henüz yapılmadı. Bu senaryodan elde edilecek sonuçlar doğrudan gerçek dansçılara genellenemez.
+Kaggle satırlarıyla bu diziler arasında doğrulanmış bir eşleşme bulunmadığı için Kaggle puanları kullanılmadı. AIST++ v1.0 resmî dışlama listesinde kullandığımız 10 kayıttan hiçbiri yer almıyor. Bu kontrol kayıtların dışlanmadığını gösterir; hareketlerin bütün kalite özelliklerini doğrulamaz. Bu senaryodan elde edilecek sonuçlar doğrudan gerçek dansçılara genellenemez.
 
 ## Koreografi oluşturma
 
@@ -69,7 +69,7 @@ python3 -B viewer.py
 | [check.py](check.py) | Girdi, takvim, koşu planı ve puanlama hatalarını deneyden önce yakalar. |
 | [test_environment.py](test_environment.py) | Öğrenme, unutma, eylemler, gizli değerlendirme ve sabit program eşitliğini test eder. |
 | [pilot_environment.py](pilot_environment.py) | Ana deneyden ayrı 12 pilot tohumuyla tanısal programları ve parametre duyarlılığını çalıştırır. |
-| [provenance.py](provenance.py) | Ham dosyalar varsa koordinatları kaynak kayıtlarla karşılaştırır. |
+| [provenance.py](provenance.py) | Kaynak kimliklerini sabit dışlama listesine, ham dosyalar varsa koordinatları kaynak kayıtlara göre doğrular. |
 
 ## Tabloları yeniden üretmek
 
