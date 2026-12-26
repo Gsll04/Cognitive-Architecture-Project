@@ -1,0 +1,52 @@
+# İşletim sistemi ve editörler
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Python ortamları, derleme ve test önbellekleri
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Yerel yapılandırma
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Arşivler ve orijinal veri indirmeleri
+*.zip
+*.tar
+*.tar.gz
+*.pkl
+*.pickle
+AIST_Dataset/
+keypoints3d/
+data/raw/
+dance_dataset*.csv
+Intelligent_Dance_Motion_Dataset*.csv
+
+# logs/ altında yalnızca ortak kayıt şablonlarını tutun.
+/results/
+/runs/
+/outputs/
+/checkpoints/
+*.log
+/logs/*/

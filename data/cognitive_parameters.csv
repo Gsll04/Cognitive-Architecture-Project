@@ -1,0 +1,2 @@
+initial_cognitive_fatigue,half_life_h,reference_steps,observe_alpha,correct_alpha,feedback_alpha,coached_alpha,targeted_alpha,recall_alpha,omission_on_failure,sleep_learning_threshold,sleep_learning_max_penalty,sleep_learning_log_shape,stability_min_strength,stability_spacing_h,stability_retrievals,stable_half_life_h
+10,48,30,0.08,0.1,0.16,0.2,0.25,0.06,0.5,65,0.35,4,0.8,2,6,120
