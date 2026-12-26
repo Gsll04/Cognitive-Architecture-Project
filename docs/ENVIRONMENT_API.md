@@ -135,7 +135,7 @@ bir uyku cezası eklenmez; sahne yükü fiziksel ve bilişsel yorgunluğu artır
 değildir. Gözlem katsayısı 0,08 olarak seçildi: pasif referans kodlaması,
 başarıyla geri çağrılan tam prova izinden (0,10) ve geri bildirimli
 düzeltmeden (0,16) daha küçük bir tek-blok kazanımı sağlar. Bu değer
-[ayrı pilot kontrollerinde](PILOT_DEGERLENDIRME.md) incelendi. Üç ajan için aynıdır. Ana deneyden önce pilotlarla değerlendirilip
+[ayrı pilot kontrollerinde](PILOT_EVALUATION.md) incelendi. Üç ajan için aynıdır. Ana deneyden önce pilotlarla değerlendirilip
 sabitlenmelidir. Sonuçlara göre seçilmemelidir.
 
 ## Kontrol

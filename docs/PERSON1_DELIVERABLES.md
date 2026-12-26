@@ -1,6 +1,6 @@
 # Birinci kişi — Koreografi, veri seti ve ortak simülasyon ortamı
 
-**Durum: 26 Aralık 2026** · [Proje özeti](../README.md) · [Protokol](PROTOKOL.md)
+**Durum: 26 Aralık 2026** · [Proje özeti](../README.md) · [Protokol](PROTOCOL.md)
 
 Bu belge birinci kişinin görev teslim durumunu gösterir. Ana deney sonuçlarını veya diğer ekip üyelerinin tamamlamadığı ajan uygulamalarını içermez.
 
@@ -9,7 +9,7 @@ Bu belge birinci kişinin görev teslim durumunu gösterir. Ana deney sonuçlar�
 | Görev | Durum | Kanıt |
 |---|---|---|
 | Dört koreografinin süre, hareket sayısı ve çeşitliliği | Tamamlandı | `data/rounds.csv`: 90/120/150/180 sn; 30/40/50/60 hareket; 6/12/20/30 farklı hareket. |
-| Konum ve hız farklarına dayalı geçiş ölçümü | Tamamlandı | `motion.py`, `data/transitions.csv`, [koreografi açıklaması](KOREOGRAFI.md). |
+| Konum ve hız farklarına dayalı geçiş ölçümü | Tamamlandı | `motion.py`, `data/transitions.csv`, [koreografi açıklaması](CHOREOGRAPHY.md). |
 | Altı saniyelik grup bütünlüğü | Tamamlandı | 40 üç saniyelik parçadan 20 kesintisiz grup; ham kare ve grup içi sıra korunur. |
 | Referans ve rastgele karşılaştırma | Tamamlandı | `data/composition_comparison.csv`, `data/composition_random_trials.csv`: tur başına 30 rastgele kontrol; toplam 120 kontrol dizilimi. Bütün yöntemlerde grup tekrar sayıları aynı. |
 | Görsel önizleme | Hazır | `viewer.py`: tur, yöntem ve kamera seçimi ile ham/yumuşatılmış hareketler. Final rapor için temsilî görseller ve dört turun son görsel incelemesi ayrıca seçilmeli. |
@@ -34,8 +34,8 @@ Ajanın kural seçimi, Q değerleri ve güven güncellemesi ortamda değildir. A
 
 - **Tamamlandı:** A1/A2/A3 dışında grup B için etkin ajan veya deney koşulu bulunmadı. Serbest ve sabit koşullar korunur; sabit koşul teknik kontroldür.
 - **Tamamlandı:** `config.json`, `cognitive_parameters.csv`, `physical_parameters.csv` ve `sleep_parameters.csv` içindeki toplam 30 ortak parametre alanı ortamın kaynak kodunda kullanılır. Tasarımda kullanılan bir parametre sırf ana araştırma ölçütü olmadığı için kaldırılmadı.
-- **Tamamlandı:** Harici AIST++ anotasyonları, türetilmiş koordinatlar, proje tarafından üretilen deney girdileri ve sonuçlar [veri sözlüğünde](VERI_SOZLUGU.md) ayrıldı. Kaggle puanları eşleşme doğrulanmadığı için kullanılmaz; ham arşivler ve `results/` Git dışındadır.
-- **Tamamlandı:** Kaynaklar ve CC BY 4.0 anotasyon lisansı [kaynaklar belgesinde](KAYNAKLAR.md). On kaynak kaydı için koordinat doğrulaması `matched_6dp`.
+- **Tamamlandı:** Harici AIST++ anotasyonları, türetilmiş koordinatlar, proje tarafından üretilen deney girdileri ve sonuçlar [veri sözlüğünde](DATA_DICTIONARY.md) ayrıldı. Kaggle puanları eşleşme doğrulanmadığı için kullanılmaz; ham arşivler ve `results/` Git dışındadır.
+- **Tamamlandı:** Kaynaklar ve CC BY 4.0 anotasyon lisansı [kaynaklar belgesinde](SOURCES.md). On kaynak kaydı için koordinat doğrulaması `matched_6dp`.
 - **Tamamlandı:** AIST++ v1.0 dışlama listesinde 45 benzersiz kayıt vardır; kullandığımız 10 kaynak kimliğinden hiçbiri listede yoktur. `official_exclusion_check=not_excluded`. Yerel 10 orijinal kaydın SHA-256 değerleri de kaynak tablosuyla yeniden eşleşti. Liste `data/aist_ignore_list.txt` içinde saklanır ve `check.py` ile kontrol edilir.
 
 ## 3.4. Testler ve pilot
@@ -51,16 +51,16 @@ Ajanın kural seçimi, Q değerleri ve güven güncellemesi ortamda değildir. A
 | Gizli cevap anahtarı, ipucusuz performans, ara ölçümün durum değiştirmemesi | Geçti |
 | Koreografi grup bütünlüğü, tekrarlar ve önizleme/ham veri ayrımı | Geçti |
 
-Son pilot: 11 tanısal program, 12 pilot tohumu, 132 koşu, 528 performans. Duyarlılıkta 20 alternatif parametre-program birleşimiyle 240 ek koşu ve 960 performans. Örnek ortalama sıra doğruluğu: yalnız tam prova %41,3; yalnız dinlenme %26,1; dengeli %71,8; uyku yerine dinlenmeli dengeli program %58,3. Bunlar sabit tanısal programların simülasyon çıktılarıdır, ajan başarı oranları değildir. Son koreografi pilot CSV'leri önceki bellek-v2 çıktılarıyla birebir aynıdır. [Tam pilot değerlendirmesi](PILOT_DEGERLENDIRME.md).
+Son pilot: 11 tanısal program, 12 pilot tohumu, 132 koşu, 528 performans. Duyarlılıkta 20 alternatif parametre-program birleşimiyle 240 ek koşu ve 960 performans. Örnek ortalama sıra doğruluğu: yalnız tam prova %41,3; yalnız dinlenme %26,1; dengeli %71,8; uyku yerine dinlenmeli dengeli program %58,3. Bunlar sabit tanısal programların simülasyon çıktılarıdır, ajan başarı oranları değildir. Son koreografi pilot CSV'leri önceki bellek-v2 çıktılarıyla birebir aynıdır. [Tam pilot değerlendirmesi](PILOT_EVALUATION.md).
 
 ## 3.5. Rapor sorumlulukları
 
 | Rapor bölümü | Yazılacak içerik | Kaynak/kanıt |
 |---|---|---|
-| Description of the Project — Scope, Task and Materials | 48 saatlik dört görev, AIST++ verisi, koreografi süre/çeşitliliği, kapsam ve kapsam dışı ölçütler | README, veri sözlüğü, `data/rounds.csv`, KAYNAKLAR |
-| Theoretical Framework — Cognitive-Science Background | Konuma bağlı bellek, öğrenme/unutma, aralıklı hatırlama, fiziksel/bilişsel yorgunluk ve uyku baskısı; dayanak ile projeye ait sayısal varsayımları ayırma | KAYNAKLAR, ENVIRONMENT_API |
-| Demonstration Procedure | Altı saniyelik gruplar, eşlenmiş grup çoklu kümeleri, geçiş maliyeti, kompozisyon kuralları; ortam ve pilot işlemleri | KOREOGRAFI, ENVIRONMENT_API, PILOT_DEGERLENDIRME |
-| Discussion and Conclusion | Geçiş/kompozisyon ödünleşimi, veri kapsamı, insanlardan kalibre edilmemiş katsayılar, dışlama kontrolü durumu, sabit tanısal programların sınırları | KOREOGRAFI, KAYNAKLAR, PILOT_DEGERLENDIRME |
+| Description of the Project — Scope, Task and Materials | 48 saatlik dört görev, AIST++ verisi, koreografi süre/çeşitliliği, kapsam ve kapsam dışı ölçütler | README, veri sözlüğü, `data/rounds.csv`, SOURCES |
+| Theoretical Framework — Cognitive-Science Background | Konuma bağlı bellek, öğrenme/unutma, aralıklı hatırlama, fiziksel/bilişsel yorgunluk ve uyku baskısı; dayanak ile projeye ait sayısal varsayımları ayırma | SOURCES, ENVIRONMENT_API |
+| Demonstration Procedure | Altı saniyelik gruplar, eşlenmiş grup çoklu kümeleri, geçiş maliyeti, kompozisyon kuralları; ortam ve pilot işlemleri | CHOREOGRAPHY, ENVIRONMENT_API, PILOT_EVALUATION |
+| Discussion and Conclusion | Geçiş/kompozisyon ödünleşimi, veri kapsamı, insanlardan kalibre edilmemiş katsayılar, dışlama kontrolü durumu, sabit tanısal programların sınırları | CHOREOGRAPHY, SOURCES, PILOT_EVALUATION |
 
 Bu bölümlerin teknik dayanakları hazırdır; rapor şablonuna aktarım ve kaynakların nihai kaynakça biçimine dönüştürülmesi henüz ayrı teslim işidir. Ana hipotez için sonuç yalnız ajan deneyleri tamamlandığında eklenmelidir.
 

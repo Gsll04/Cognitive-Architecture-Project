@@ -1,6 +1,6 @@
 # Ajanlar nasıl çalışacak?
 
-[Proje özeti](../README.md) · [Deney protokolü](../docs/PROTOKOL.md) · [Veri sözlüğü](../docs/VERI_SOZLUGU.md)
+[Proje özeti](../README.md) · [Deney protokolü](../docs/PROTOCOL.md) · [Veri sözlüğü](../docs/DATA_DICTIONARY.md)
 
 **Ekip incelemesine açık tasarım.** Bu belgede önerilen karar kuralları ve güncellemeler henüz kodlanmadı. A1'in kuralları şimdilik yalnızca bu tabloda tutuluyor. Ekip onayından sonra öncelik, eşik ve eylemler tek bir yapılandırmadan okunabilir. Çakışma çözümü, geçmiş takibi ve eylem seçimi Python tarafında uygulanacak.
 

@@ -8,8 +8,8 @@ from motion import read
 from preview import ACTIVE_HALF_FRAMES, load_clips, make
 
 HTML = """<!doctype html>
-<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Koreografi önizleme</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choreography Preview</title>
 <style>
 *{box-sizing:border-box} body{font:15px system-ui;margin:0;background:#eef1f3;color:#172332}
 main{max-width:980px;margin:28px auto;padding:0 18px} h1{font-size:25px;margin:0 0 8px}
@@ -20,37 +20,37 @@ button{background:#22645c;color:white;min-width:88px;border:0;cursor:pointer} ca
 .timeline{display:flex;gap:12px;align-items:center;margin:13px 0} .timeline input{flex:1}
 .structure{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}.segment{background:#e8eeef;color:#344852;border:1px solid #d6dfe2;min-width:0;font-size:11px;padding:6px 7px;border-radius:5px;cursor:pointer;line-height:1.25}.segment.active{background:#22645c;color:#fff;border-color:#22645c}.segment.chorus{border-bottom:3px solid #c28b35}.segment.break{border-bottom:3px solid #b46784} .info{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#526171}
 </style>
-<main><h1>Koreografi önizleme</h1><p>Pelvise göre normalize edilmiş AIST++ 3B iskelet verisi. Yumuşatma yalnızca görsel önizlemedir. Kaynak: Google LLC, AIST++ (CC BY 4.0).</p>
+<main><h1>Choreography Preview</h1><p>Pelvis-normalized AIST++ 3D skeleton data. Smoothing is applied for visual preview only. Source: Google LLC, AIST++ (CC BY 4.0).</p>
 <div class="panel">
-<div class="controls"><label>Tur<select id="round"><option value="1">1 · 90 sn</option><option value="2">2 · 120 sn</option><option value="3">3 · 150 sn</option><option value="4">4 · 180 sn</option></select></label>
-<label>Yöntem<select id="method"><option value="composed">Geliştirilmiş</option><option value="reference">Mevcut referans</option><option value="random">Rastgele</option></select></label>
-<label>Geçiş<select id="mode"><option value="raw">Ham</option><option value="smooth">Yumuşatılmış · 0,5 sn</option><option value="smooth_long">Yumuşatılmış · 0,7 sn</option><option value="active" selected>Hareketli geçiş · 0,6 sn</option></select></label>
-<label>Kamera yönü<input id="angle" type="range" min="-180" max="180" value="0"></label>
-<button id="play">Oynat</button></div>
-<canvas id="canvas" aria-label="3B iskeletin kamera düzlemine izdüşümü"></canvas>
-<div class="timeline"><span id="clock">0.0 / 90.0 sn</span><input id="seek" type="range" min="0" value="0"></div>
-<div id="structure" class="structure" aria-label="Bölüm zaman çizelgesi"></div>
+<div class="controls"><label>Round<select id="round"><option value="1">1 · 90 s</option><option value="2">2 · 120 s</option><option value="3">3 · 150 s</option><option value="4">4 · 180 s</option></select></label>
+<label>Sequence<select id="method"><option value="composed">Revised</option><option value="reference">Reference</option><option value="random">Random</option></select></label>
+<label>Transition<select id="mode"><option value="raw">Raw</option><option value="smooth">Smoothed · 0.5 s</option><option value="smooth_long">Smoothed · 0.7 s</option><option value="active" selected>Motion-preserving · 0.6 s</option></select></label>
+<label>Camera angle<input id="angle" type="range" min="-180" max="180" value="0"></label>
+<button id="play">Play</button></div>
+<canvas id="canvas" aria-label="3D skeleton projected onto the camera plane"></canvas>
+<div class="timeline"><span id="clock">0.0 / 90.0 s</span><input id="seek" type="range" min="0" value="0"></div>
+<div id="structure" class="structure" aria-label="Section timeline"></div>
 <div class="info"><span id="section"></span><span id="motion"></span><span id="energy"></span></div>
 </div></main>
 <script>
 const data = __DATA__;
 const $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
 const bones=[[0,1],[0,2],[1,3],[2,4],[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
-const sections={intro:'Giriş',development:'Gelişme',climax:'Zirve',closing:'Kapanış',prechorus_1:'Nakarata hazırlık 1',chorus_1:'Nakarat 1',reset:'Tempo düşüşü',prechorus_2:'Nakarata hazırlık 2',chorus_2:'Nakarat 2',dance_break:'Dance break'};
+const sections={intro:'Introduction',development:'Development',climax:'Peak',closing:'Closing',prechorus_1:'Pre-chorus 1',chorus_1:'Chorus 1',reset:'Reset',prechorus_2:'Pre-chorus 2',chorus_2:'Chorus 2',dance_break:'Dance break'};
 let frame=0, running=false, start=0, variant, last=-1, sectionButtons=[];
 function renderStructure(){
  const host=$('structure');host.replaceChildren();sectionButtons=[];
  for(let i=0;i<variant.plan.length;){
   const key=variant.plan[i].section;let j=i+1;while(j<variant.plan.length&&variant.plan[j].section===key)j++;
   const button=document.createElement('button');button.className='segment'+(key.startsWith('chorus')?' chorus':key==='dance_break'?' break':'');
-  button.style.flex='1 1 '+Math.max(68,(j-i)*19)+'px';button.textContent=sections[key]+' · '+((j-i)*6)+' sn';
+  button.style.flex='1 1 '+Math.max(68,(j-i)*19)+'px';button.textContent=sections[key]+' · '+((j-i)*6)+' s';
   const begin=i;button.onclick=()=>{frame=begin*360;start=0;draw();};
-  button.title='Başlangıç: '+(i*6)+' sn';host.appendChild(button);sectionButtons.push({key,button});i=j;
+  button.title='Start: '+(i*6)+' s';host.appendChild(button);sectionButtons.push({key,button});i=j;
  }
 }
 
 function reset(){
- running=false; $('play').textContent='Oynat'; frame=0;
+ running=false; $('play').textContent='Play'; frame=0;
  variant=data.variants[$('method').value][$('round').value];
  $('seek').max=variant.seq.length*180-1; renderStructure(); draw();
 }
@@ -69,17 +69,17 @@ function draw(){
  ctx.lineCap='round'; ctx.lineWidth=3; ctx.strokeStyle='#70d9c5';
  for(const [i,j] of bones){ctx.beginPath();ctx.moveTo(...points[i]);ctx.lineTo(...points[j]);ctx.stroke();}
  ctx.fillStyle='#e9ffff';for(const [x,y] of points){ctx.beginPath();ctx.arc(x,y,3.5,0,2*Math.PI);ctx.fill();}
- $('seek').value=frame; $('clock').textContent=(frame/60).toFixed(1)+' / '+(count/60).toFixed(1)+' sn';
- const info=variant.plan[group]; for(const item of sectionButtons)item.button.classList.toggle('active',item.key===info.section); $('section').textContent=sections[info.section]+' · grup '+(group+1)+' / '+variant.plan.length;
- $('motion').textContent='Hareket '+m+($('mode').value!=='raw'&&patch[frame]?' · geçiş payı':''); $('energy').textContent='Yoğunluk '+Number(info.normalized_energy).toFixed(2)+' / hedef '+Number(info.target_energy).toFixed(2);
+ $('seek').value=frame; $('clock').textContent=(frame/60).toFixed(1)+' / '+(count/60).toFixed(1)+' s';
+ const info=variant.plan[group]; for(const item of sectionButtons)item.button.classList.toggle('active',item.key===info.section); $('section').textContent=sections[info.section]+' · group '+(group+1)+' / '+variant.plan.length;
+ $('motion').textContent='Movement '+m+($('mode').value!=='raw'&&patch[frame]?' · transition window':''); $('energy').textContent='Intensity '+Number(info.normalized_energy).toFixed(2)+' / target '+Number(info.target_energy).toFixed(2);
 }
 function tick(t){
  if(running){ if(start===0) start=t-frame*1000/60; frame=Math.floor((t-start)*60/1000);
- if(frame>=variant.seq.length*180){frame=variant.seq.length*180-1;running=false;$('play').textContent='Oynat';}
+ if(frame>=variant.seq.length*180){frame=variant.seq.length*180-1;running=false;$('play').textContent='Play';}
  if(frame!==last){draw();last=frame;} }
  requestAnimationFrame(tick);
 }
-$('play').onclick=()=>{if(running){running=false;$('play').textContent='Oynat';}else{if(frame===Number($('seek').max))frame=0;start=0;running=true;$('play').textContent='Duraklat';}};
+$('play').onclick=()=>{if(running){running=false;$('play').textContent='Play';}else{if(frame===Number($('seek').max))frame=0;start=0;running=true;$('play').textContent='Pause';}};
 $('seek').oninput=()=>{frame=Number($('seek').value);start=0;draw();};
 $('round').onchange=reset;$('method').onchange=reset;$('mode').onchange=draw;$('angle').oninput=draw;
 window.addEventListener('resize',draw);reset();requestAnimationFrame(tick);
@@ -130,5 +130,5 @@ def rounded_pose(pose):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results/choreography_viewer.html"))
+    parser.add_argument("--output", type=Path, default=Path("choreography_viewer_final_en.html"))
     print(export(parser.parse_args().output))

@@ -4,11 +4,11 @@
 
 Üç ajan aynı koreografileri öğrenir. **A1** sabit çalışma kurallarını izler. **A2** önceki seçimlerinin sonuçlarından öğrenir. **A3** kural önerisini deneyimden öğrendiği değerlerle birleştirir. Örneğin A1 yorgunluğu 80'e ulaşana kadar provayı sürdürebilir. Sahneye az kaldıysa toparlanmaya vakti yetmeyebilir. Kurallar doğru hareketi söylemez.
 
-[**Ajanların özellikleri, karar tablosu ve örnekler**](agents/README.md) · [Deney protokolü](docs/PROTOKOL.md) · [Veri sözlüğü](docs/VERI_SOZLUGU.md) · [Kaynaklar](docs/KAYNAKLAR.md) · [Birinci kişi teslim durumu](docs/BIRINCI_KISI_TESLIM.md)
+[**Ajanların özellikleri, karar tablosu ve örnekler**](agents/README.md) · [Deney protokolü](docs/PROTOCOL.md) · [Veri sözlüğü](docs/DATA_DICTIONARY.md) · [Kaynaklar](docs/SOURCES.md) · [Birinci kişi teslim durumu](docs/PERSON1_DELIVERABLES.md)
 
 ## Şu anda ne çalışıyor?
 
-Veri üretimi, fiziksel geçiş ve kompozisyon kuralları ile dört koreografinin oluşturulması, takvim, ortak ortam, fiziksel ve bilişsel yorgunluk, uyku baskısı, hareket belleği, uyku baskısına bağlı öğrenme, aralıklı geri çağırmayla bellek kararlılığı, adaptif unutma, geri çağırma ve sıra doğruluğu hesabı hazır. [Ortam arayüzü](docs/ENVIRONMENT_API.md) ajanların ve deney yürütücüsünün kullanacağı sözleşmeyi tanımlar. Ajan politikaları ve deney yürütücüsü henüz kodlanmadı. `logs/` yalnızca boş kayıt şablonları içerir. Katsayılar pilot varsayımlarıdır; ana deney yapılmadı. [Pilot değerlendirmesinde](docs/PILOT_DEGERLENDIRME.md) tanısal programlar ve parametre duyarlılığı ayrı tohumlarla incelendi.
+Veri üretimi, fiziksel geçiş ve kompozisyon kuralları ile dört koreografinin oluşturulması, takvim, ortak ortam, fiziksel ve bilişsel yorgunluk, uyku baskısı, hareket belleği, uyku baskısına bağlı öğrenme, aralıklı geri çağırmayla bellek kararlılığı, adaptif unutma, geri çağırma ve sıra doğruluğu hesabı hazır. [Ortam arayüzü](docs/ENVIRONMENT_API.md) ajanların ve deney yürütücüsünün kullanacağı sözleşmeyi tanımlar. Ajan politikaları ve deney yürütücüsü henüz kodlanmadı. `logs/` yalnızca boş kayıt şablonları içerir. Katsayılar pilot varsayımlarıdır; ana deney yapılmadı. [Pilot değerlendirmesinde](docs/PILOT_EVALUATION.md) tanısal programlar ve parametre duyarlılığı ayrı tohumlarla incelendi.
 
 Proje kökünde Python 3.10 veya üzeriyle kontrolü çalıştırın. Ek paket, veritabanı veya ham AIST++ arşivi gerekmez.
 
@@ -46,13 +46,13 @@ Kaggle satırlarıyla bu diziler arasında doğrulanmış bir eşleşme bulunmad
 
 AIST++ kaynaklarından gelen ikişer kesintisiz üç saniyelik hareket, altı saniyelik bir grup olarak korunur. Eski geçiş optimizasyonu çıktısı `data/choreography_reference.csv` dosyasındadır. Geliştirilmiş yöntem bu dizinin grup tekrar sayılarını değiştirmeden ilk iki turda giriş, gelişme, zirve ve kapanış; üçüncü ve dördüncü turda iki aynı nakarat, tempo düşüşü, dance break ve kapanış oluşturur. Rastgele dizilim de aynı grup çoklu kümesini kullanır. Ana deneyin cevap anahtarı sadece geliştirilmiş `data/choreography.csv` dosyasıdır.
 
-[Algoritma, karşılaştırma ve sınırlamalar](docs/KOREOGRAFI.md). Önizlemeyi çevrimdışı tarayıcıda açmak için:
+[Algoritma, karşılaştırma ve sınırlamalar](docs/CHOREOGRAPHY.md). Önizlemeyi çevrimdışı tarayıcıda açmak için:
 
 ```bash
 python3 -B viewer.py
 ```
 
-`results/choreography_viewer.html` dosyasını açın. Tur, yöntem, ham, 0,5/0,7 saniyelik yumuşatılmış veya 0,6 saniyelik hareketli geçiş görünümü ve kamera yönü seçilebilir.
+`choreography_viewer_final_en.html` dosyasını proje kökünde açın. Oynatıcı İngilizce arayüze sahiptir. Tur, yöntem, ham, 0,5/0,7 saniyelik yumuşatılmış veya 0,6 saniyelik hareketli geçiş görünümü ve kamera yönü seçilebilir.
 
 ## Hangi dosya ne işe yarıyor?
 

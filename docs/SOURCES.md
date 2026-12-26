@@ -23,7 +23,7 @@ AIST++ lisansı anotasyonlar içindir; orijinal video ve müzik kullanılmadı. 
 
 ## Proje varsayımları
 
-Dört turluk takvim ve ilk dört saatin dağılımı ekip kararıdır. Uyku zaman sabitleri, fiziksel ve bilişsel yorgunluk değişimleri, öğrenme katsayıları, karar eşikleri, güven ve öğrenme katsayıları pilot önerileridir. Bu sayılar kaynaklardaki insan ölçümlerinden çıkarılmadı. [Ajan tasarımı](../agents/README.md) ve [deney protokolü](PROTOKOL.md) hangi değerlerin nasıl kullanılacağını açıklar.
+Dört turluk takvim ve ilk dört saatin dağılımı ekip kararıdır. Uyku zaman sabitleri, fiziksel ve bilişsel yorgunluk değişimleri, öğrenme katsayıları, karar eşikleri, güven ve öğrenme katsayıları pilot önerileridir. Bu sayılar kaynaklardaki insan ölçümlerinden çıkarılmadı. [Ajan tasarımı](../agents/README.md) ve [deney protokolü](PROTOCOL.md) hangi değerlerin nasıl kullanılacağını açıklar.
 
 Bilişsel yorgunluk, fiziksel yorgunluktan ayrı tutulan 0–100 aralığında bir simülasyon değişkenidir. Eylem başına değişim değerleri ve geri çağırmadaki ceza dağılımı insan verilerinden kalibre edilmemiştir. Uyku, uyku baskısını azaltır ve toparlanma sağlar; modele ayrı bir bellek konsolidasyonu etkisi eklenmemiştir.
 

@@ -11,7 +11,7 @@ from motion import ROOT, read, write
 
 
 # AIST++ v1.0: the downloaded file is normalized to stripped, nonempty lines
-# with LF endings. Its original and normalized SHA-256 are documented in KAYNAKLAR.md.
+# with LF endings. Its original and normalized SHA-256 are documented in SOURCES.md.
 IGNORE_LIST = ROOT / "data" / "aist_ignore_list.txt"
 IGNORE_LIST_SHA256 = "3b12cc6245d7e23c852220e23d5c3fa941baf17824624afaf31f079b326eeb80"
 

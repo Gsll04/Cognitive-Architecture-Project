@@ -28,7 +28,7 @@ Zihinsel tekrar bir iç eylemdir. Ortam bu seçime de yarım saat ayırır. Hiç
 
 Örneğin üst düzey uyku, alt düzey tam prova önerebilir. Keşif yapılmayan bir blokta uyku kuralına duyulan güven 0,60 ise ajan %60 olasılıkla uyur, %40 olasılıkla tam prova yapar. Seçilen eylemin Q değeri güncellenir. Öneriler farklıysa ve ajan keşif dışında açık kuralı izlediyse, gerçekleşen öğrenme hedefi ile önceki beklenti arasındaki fark kuralın güvenini de değiştirir. İki öneri ve uygulanan eylem ayrı kaydedilir.
 
-Bu mekanizma henüz tasarım aşamasındadır. [Karar kuralları ve güncelleme ayrıntıları](../agents/README.md) ile [kuramsal kaynaklar](KAYNAKLAR.md) ayrı belgelerde yer alır.
+Bu mekanizma henüz tasarım aşamasındadır. [Karar kuralları ve güncelleme ayrıntıları](../agents/README.md) ile [kuramsal kaynaklar](SOURCES.md) ayrı belgelerde yer alır.
 
 ## Deney öncesi hipotez ve başarı ölçütü
 
@@ -43,7 +43,7 @@ Bu mekanizma henüz tasarım aşamasındadır. [Karar kuralları ve güncelleme 
 
 ## Koreografi koşulu
 
-Her turda bütün ajanlar aynı geliştirilmiş koreografiyi kullanır. Önceki dizilim ve rastgele permütasyonlar ayrı bir koreografi üretim karşılaştırması içindir; ana deneyde ek ajan koşulu değildir. Dört turun grup tekrarları, süreleri ve hareket çeşitliliği değişmez. Hareket yoğunluğu ve motifler kompozisyon seçimini etkiler; ortamın öğrenme, unutma veya fiziksel yük katsayılarına eklenmez. [Koreografi algoritması ve ölçümleri](KOREOGRAFI.md).
+Her turda bütün ajanlar aynı geliştirilmiş koreografiyi kullanır. Önceki dizilim ve rastgele permütasyonlar ayrı bir koreografi üretim karşılaştırması içindir; ana deneyde ek ajan koşulu değildir. Dört turun grup tekrarları, süreleri ve hareket çeşitliliği değişmez. Hareket yoğunluğu ve motifler kompozisyon seçimini etkiler; ortamın öğrenme, unutma veya fiziksel yük katsayılarına eklenmez. [Koreografi algoritması ve ölçümleri](CHOREOGRAPHY.md).
 
 ## Uygulama sözleşmesi
 
@@ -59,4 +59,4 @@ Her turda bütün ajanlar aynı geliştirilmiş koreografiyi kullanır. Önceki 
 
 [Ortam arayüzü ve parametreler](ENVIRONMENT_API.md), konuma bağlı öğrenmeyi, yanlış geri çağırma üretimini ve eylemlerin yorgunluk etkilerini açıklar. Kod, bir tam deneme veya zihinsel tekrar bloğunda bir temsilî geri çağırma üretir; fiziksel olarak kaç kez bütün koreografinin yapıldığını ölçtüğümüz anlamına gelmez. Dinlenme ve uyku sırasında bellek zayıflamaya devam eder. Uyku için ayrı konsolidasyon bonusu yoktur.
 
-Ortak ortamın güncel katsayıları ayrı pilotlarda incelendi; sonuçlar [pilot değerlendirmesinde](PILOT_DEGERLENDIRME.md) açıklanır. Birim testleri ve tanısal programlar çalışır durumdadır, fakat gerçek ajan politikalarının entegrasyonu tamamlanmadı. AIST++ v1.0 dışlama kontrolü tamamlandı; seçilen 10 kaynak kaydı listede bulunmadı. Ana deney öncesinde ekip, koreografi sürümünü, ortak ortam parametrelerini, ajan eşiklerini ve Q/ödül güncelleme kurallarını kesinleştirmelidir. Son kararlar ve ana deneyde kullanılan dosya sürümü kaydedilmelidir. Pilot koşular ana sonuçlara eklenmemelidir. Hipotezi desteklemek amacıyla sonuç görüldükten sonra katsayı seçilmemelidir.
+Ortak ortamın güncel katsayıları ayrı pilotlarda incelendi; sonuçlar [pilot değerlendirmesinde](PILOT_EVALUATION.md) açıklanır. Birim testleri ve tanısal programlar çalışır durumdadır, fakat gerçek ajan politikalarının entegrasyonu tamamlanmadı. AIST++ v1.0 dışlama kontrolü tamamlandı; seçilen 10 kaynak kaydı listede bulunmadı. Ana deney öncesinde ekip, koreografi sürümünü, ortak ortam parametrelerini, ajan eşiklerini ve Q/ödül güncelleme kurallarını kesinleştirmelidir. Son kararlar ve ana deneyde kullanılan dosya sürümü kaydedilmelidir. Pilot koşular ana sonuçlara eklenmemelidir. Hipotezi desteklemek amacıyla sonuç görüldükten sonra katsayı seçilmemelidir.

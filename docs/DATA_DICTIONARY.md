@@ -1,6 +1,6 @@
 # Veri sözlüğü
 
-[Genel bakış](../README.md) · [Protokol](PROTOKOL.md)
+[Genel bakış](../README.md) · [Protokol](PROTOCOL.md)
 
 `frames.csv`, `motions.csv` ve `sources.csv` AIST++ anotasyonlarının kesilmiş/türetilmiş kayıtlarıdır. Diğer deney girdileri ve kompozisyon dizileri proje tarafından oluşturulur. `logs/` boş şablonları, Git dışındaki `results/` üretilmiş pilot/deney kayıtlarını tutar. `sources.csv` içinde `matched_6dp` koordinatların altı ondalıkta kaynakla eşleştiğini, `not_excluded` ise kaynak kimliğinin sabit AIST++ v1.0 dışlama listesinde bulunmadığını belirtir. Kaynak ve deney sonuçları birbirinin yerine kullanılmaz.
 
