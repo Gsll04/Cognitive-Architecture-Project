@@ -2,6 +2,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
+from agents.memory import Memory
 from environment import Feedback, Observation
 
 
@@ -23,7 +24,15 @@ class Experience:
 
 
 class Agent(ABC):
+    def __init__(self):
+        self.memory = Memory()  # her bağımsız koşu için yeni ajan
+
     def choose_action(self, observation: Observation) -> Decision:
+        working = self.memory.working
+        if working.observation and working.observation.round_id != observation.round_id:
+            working.last_feedback = None
+        working.observation = observation
+        working.retrieved = self.memory.episodic.recent(observation.round_id)
         allowed = observation.allowed_actions
         if len(allowed) == 1:  # zorunlu veya sabit plan
             return Decision(allowed[0], "forced")
@@ -37,7 +46,14 @@ class Agent(ABC):
         """Yalnızca serbest karar bloklarında çağrılır."""
 
     def update(self, experience: Experience) -> None:
-        """Bellek / öğrenme güncellemesi. Gerekmiyorsa boş kalır."""
+        """Sonucu belleğe yazar, sonra öğrenmeyi çalıştırır."""
+        self.memory.episodic.add(experience)
+        if experience.feedback is not None:
+            self.memory.working.last_feedback = experience.feedback
+        self.learn(experience)
+
+    def learn(self, experience: Experience) -> None:
+        """A2/A3 öğrenmesi buraya. A1 için boş kalır."""
 
 
 def run(environment, agent: Agent) -> list[Experience]:
