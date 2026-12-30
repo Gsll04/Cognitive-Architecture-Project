@@ -1,0 +1,11 @@
+{
+  "sleep_start": 75,
+  "sleep_stop": 20,
+  "fatigue_high": 80,
+  "cognitive_high": 75,
+  "fatigue_resume": 55,
+  "cognitive_resume": 50,
+  "full_run_gap": 4,
+  "accuracy_low": 0.50,
+  "accuracy_high": 0.90
+}
