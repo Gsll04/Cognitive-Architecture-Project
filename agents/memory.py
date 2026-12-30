@@ -48,6 +48,15 @@ class SemanticMemory:
         "Sahne 48. saattedir ve ertelenemez.",
         "Her turda dizi ve hareket belleği yenilenir.",
     )
+    # tur -> ajana sunulan koreografi ipuçları (eğitmen ve hata geri bildirimi)
+    choreography: dict = field(default_factory=dict)
+
+    def add_cues(self, round_id, feedback):
+        cues = [feedback.coach_cue] + [error.cue for error in feedback.errors]
+        known = self.choreography.setdefault(round_id, [])
+        for cue in cues:
+            if cue and cue not in known:
+                known.append(cue)
 
 
 @dataclass

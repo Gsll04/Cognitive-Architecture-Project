@@ -32,6 +32,13 @@ class MemoryTest(unittest.TestCase):
             self.assertEqual(len(found), 3)
             self.assertTrue(all(e.observation.round_id == round_id for e in found))
 
+    def test_cues_are_stored_per_round(self):
+        cues = self.agent.memory.semantic.choreography
+        self.assertEqual(sorted(cues), [1, 2, 3, 4])
+        for found in cues.values():
+            self.assertTrue(found)
+            self.assertEqual(len(found), len(set(found)))
+
     def test_cycle_order(self):
         calls = self.agent.calls
         first = calls.index("decide")

@@ -50,6 +50,8 @@ class Agent(ABC):
         self.memory.episodic.add(experience)
         if experience.feedback is not None:
             self.memory.working.last_feedback = experience.feedback
+            self.memory.semantic.add_cues(experience.observation.round_id,
+                                          experience.feedback)
         self.learn(experience)
 
     def learn(self, experience: Experience) -> None:
