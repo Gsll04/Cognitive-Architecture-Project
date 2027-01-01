@@ -2,7 +2,7 @@
 
 [Proje özeti](../README.md) · [Deney protokolü](../docs/PROTOCOL.md) · [Veri sözlüğü](../docs/DATA_DICTIONARY.md)
 
-**Uygulama durumu.** A2 (`agents/a2_agent.py`), A3 (`agents/a3_agent.py`) ve ortak Q-learning çekirdeği (`agents/q_learning.py`) kodlandı; birim testleri `test_learning_agents.py` dosyasındadır. A3, A1'i dışarıdan verilen bir `explicit_fn(obs) -> (rule_id, eylem)` fonksiyonu olarak kullanır. Aşağıdaki A1 tablosu bir tasarım tanımıdır; A1 kodu bu güncellemede incelenmedi.
+**Uygulama durumu.** A2 (`agents/a2_agent.py`), A3 (`agents/a3_agent.py`) ve ortak Q-learning çekirdeği (`agents/q_learning.py`) kodlandı; birim testleri `test_learning_agents.py` dosyasındadır. A3, A1'i dışarıdan verilen bir `explicit_fn(obs) -> (rule_id, eylem)` fonksiyonu olarak kullanır. A1 `agents/a1_agent.py` içinde kodlandı (eşikler `a1_config.json`) ve aşağıdaki tabloyu uygular. A3 için `explicit_fn=explicit_rule` verilir.
 
 ## Aynı görevi üç farklı stratejiyle çözmek
 
@@ -108,7 +108,7 @@ Sıfır anlık ödül uyku veya dinlenmenin faydasız olduğunu göstermez. Etki
 
 1. 0,10 olasılıkla keşif (`explore`).
 2. İki düzey aynı eylemi öneriyorsa o eylem (`agree`).
-3. Farklıysa LLM'e danışılır (`llm_fn(gözlem, son_deneyimler)`). Yanıt bu iki öneriden biriyse uygulanır (`llm_tiebreak=...`). LLM yoksa, hata verirse veya başka bir eylem döndürürse 4. adıma geçilir. LLM tam eylem adı (`full_run`, `rest`, `sleep` gibi) döndürmelidir. Zaman aşımı `llm_fn` içinde uygulanmalıdır.
+3. Farklıysa LLM'e danışılır (`llm.advisor.recommend_action(observation, history, allowed_actions)`, yalnızca bu turun son 5 kararı gönderilir). Yanıt bu iki öneriden biriyse uygulanır (`llm_tiebreak=...`). LLM yoksa, hata verirse veya başka bir eylem döndürürse 4. adıma geçilir. Yanıt `{"action": ...}` sözlüğü veya `None` olmalıdır. Zaman aşımı `recommend_action` içinde uygulanır. Sayaçlar: `llm_calls`, `llm_used_count`, `llm_fallback_count` (koşu boyunca birikir).
 4. Aksi halde kural güveni olasılığıyla açık öneri (`rule_confidence_win`), kalan olasılıkla alt düzeyin seçimi (`q_value_win`).
 
 **Kural güveni.** Her kural 0,50 ile başlar. Güven yalnızca `rule_confidence_win` kararlarında değişir; keşif, uyuşma ve LLM seçimi güveni değiştirmez:

@@ -263,20 +263,22 @@ class TestA3Agent(unittest.TestCase):
 
     def test_llm_fn_is_used_in_normal_cycle(self):
         # choose_action must reach the LLM when the two levels disagree.
-        agent = A3Agent(self._dummy_a1, epsilon=0.0, llm_fn=lambda obs, history: "sleep")
+        agent = A3Agent(self._dummy_a1, epsilon=0.0, llm_fn=lambda obs, history, allowed: {"action": "sleep"})
         obs = make_obs()
         agent.core.q_table[(discretize_state(obs), "full_run")] = 1.0
         self.assertEqual(agent.choose_action(obs).action, "sleep")
         self.assertEqual(agent.last_record.reason, "llm_tiebreak=sleep")
+        self.assertEqual((agent.llm_calls, agent.llm_used_count), (1, 1))
 
     def test_llm_error_falls_back(self):
-        def broken(obs, history):
+        def broken(obs, history, allowed):
             raise TimeoutError
 
         agent = A3Agent(self._dummy_a1, epsilon=0.0, llm_fn=broken)
         obs = make_obs()
         agent.core.q_table[(discretize_state(obs), "full_run")] = 1.0
         self.assertIn(agent.choose_action(obs).action, ("sleep", "full_run"))
+        self.assertEqual(agent.llm_fallback_count, 1)
 
 
 if __name__ == "__main__":

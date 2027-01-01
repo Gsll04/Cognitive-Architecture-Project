@@ -7,8 +7,8 @@ from agents.q_learning import QLearningCore, State, discretize_state
 from environment import Observation
 
 ExplicitFn = Callable[[Observation], tuple[str, str]]
-# (observation, recent experiences) -> suggested action name, or None
-LlmFn = Callable[[Observation, tuple], str | None]
+# llm.advisor.recommend_action(observation, history, allowed_actions) -> dict | None
+LlmFn = Callable[[dict, list, tuple], dict | None]
 
 
 class A3Agent(Agent):
@@ -30,6 +30,9 @@ class A3Agent(Agent):
         super().__init__()
         self.explicit_fn = explicit_fn
         self.llm_fn = llm_fn
+        self.llm_calls = 0
+        self.llm_used_count = 0
+        self.llm_fallback_count = 0
         self.core = QLearningCore(alpha=alpha, gamma=gamma, epsilon=epsilon, seed=seed)
         self.core.q_table = self.memory.procedural.q_values
 
@@ -57,6 +60,7 @@ class A3Agent(Agent):
         self.core.q_table = self.memory.procedural.q_values
         self._conf_rng = random.Random(self._seed + 1)
         self.rule_confidence.clear()
+        self.llm_calls = self.llm_used_count = self.llm_fallback_count = 0
         self.reset_round()
         self.last_record = None
 
@@ -76,10 +80,44 @@ class A3Agent(Agent):
         """Return the LLM suggestion, or None if there is no LLM or it fails."""
         if self.llm_fn is None:
             return None
+
+        obs_data = {
+            "round_id": observation.round_id,
+            "slot": observation.slot,
+            "slots_left": observation.remaining_blocks,
+            "fatigue": observation.fatigue,
+            "cognitive_fatigue": observation.cognitive_fatigue,
+            "sleep_pressure": observation.sleep_pressure,
+            "last_accuracy": observation.last_accuracy,
+            "recurring_error": observation.repeated_error,
+            "blocks_since_full_run": observation.blocks_since_full_run,
+        }
+        # Last 5 decisions of this round only; accuracy comes from full runs
+        recent = [
+            e for e in self.memory.episodic.episodes
+            if e.observation.round_id == observation.round_id
+        ][-5:]
+        history = [
+            {
+                "slot": e.observation.slot,
+                "action": e.decision.action,
+                "accuracy": e.feedback.accuracy
+                if e.decision.action == "full_run" and e.feedback is not None
+                else None,
+            }
+            for e in recent
+        ]
+
+        self.llm_calls += 1
         try:
-            return self.llm_fn(observation, self.memory.working.retrieved)
+            result = self.llm_fn(obs_data, history, observation.allowed_actions)
+            action = result["action"]
         except Exception:
+            action = None
+        if action not in observation.allowed_actions:
+            self.llm_fallback_count += 1
             return None
+        return action
 
     def decide(
         self,
@@ -110,6 +148,7 @@ class A3Agent(Agent):
 
             if llm_action in (explicit_action, implicit_action):
                 action = llm_action
+                self.llm_used_count += 1
                 source = "explicit" if action == explicit_action else "implicit"
                 reason = f"llm_tiebreak={llm_action}"
             elif self._conf_rng.random() < conf:
